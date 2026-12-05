@@ -1,0 +1,3927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مصروفاتي" />
+  <title>مصروفاتي</title>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --muted: #6e6e73;
+      --soft-muted: #9e9ea4;
+      --accent: #007aff;
+      --accent-soft: #eaf3ff;
+      --cat-color: #5856d6;
+      --cat-soft: #f0effe;
+      --dot-color: #5856d6;
+      --danger: #ff3b30;
+      --danger-soft: #fff0ef;
+      --warning: #ff9500;
+      --success: #248a3d;
+      --success-soft: #eaf8ee;
+      --border: #e5e5ea;
+      --input-bg: #fafafa;
+      --item-bg: rgba(248, 249, 252, 0.85);
+      --item-border: rgba(28, 28, 30, 0.09);
+      --sticky-bg: rgba(255, 255, 255, 0.97);
+      --note-bg: rgba(255, 255, 255, 0.88);
+      --note-border: rgba(28, 28, 30, 0.08);
+      --progress-track: #ececf1;
+      --hero-grad: linear-gradient(135deg, #007aff, #3298ff);
+      --btn-grad: linear-gradient(135deg, #007aff, #0062cc);
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    body[data-theme="dark"] {
+      --bg: #090b10;
+      --card: #161a24;
+      --text: #f8fafc;
+      --muted: #b8c2d4;
+      --soft-muted: #8692a6;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.2);
+      --cat-color: #c4b5fd;
+      --cat-soft: rgba(139, 92, 246, 0.24);
+      --dot-color: #a78bfa;
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.2);
+      --warning: #fbbf24;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.2);
+      --border: #2b3345;
+      --input-bg: #0f131b;
+      --item-bg: #1e2432;
+      --item-border: rgba(148, 163, 184, 0.24);
+      --sticky-bg: rgba(22, 26, 36, 0.97);
+      --note-bg: #121620;
+      --note-border: rgba(148, 163, 184, 0.2);
+      --progress-track: #273042;
+      --hero-grad: linear-gradient(135deg, #0284c7, #2563eb);
+      --btn-grad: linear-gradient(135deg, #0ea5e9, #2563eb);
+      --nav-bg: rgba(18, 22, 32, 0.96);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 18px 14px 78px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .count-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--item-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .count-pill.hidden {
+      display: none;
+    }
+
+    .total-card {
+      background: var(--hero-grad);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.28);
+    }
+
+    .total-label {
+      font-size: 13px;
+      opacity: 0.94;
+      margin-bottom: 6px;
+    }
+
+    .total-amount {
+      font-size: 31px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .currency-badge {
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0.96;
+    }
+
+    .payment-summary {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pay-chip {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    /* زر فتح واجهة عملية شراء جديدة */
+    .btn-open-new {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--btn-grad);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-open-new:active {
+      transform: scale(0.99);
+      opacity: 0.9;
+    }
+
+    /* بانر إشعار العمليات تحت زر إضافة عملية شراء جديدة */
+    .toast-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: 13px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    .toast-banner.added {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .toast-banner.deleted {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+
+    .toast-action-btn {
+      background: rgba(74, 222, 128, 0.22);
+      color: var(--success);
+      border: none;
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .link-inline-btn {
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .weekly-scroll-area {
+      max-height: 310px;
+      overflow-y: auto;
+      padding-left: 3px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* قسم الميزانية الشهرية وشريط التقدم */
+    .budget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .budget-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .budget-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .btn-edit-budget {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--item-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .month-select {
+      width: auto;
+      max-width: 170px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--input-bg);
+      border: 1px solid var(--item-border);
+      border-radius: 999px;
+    }
+
+    .custom-month-picker-row {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .custom-month-picker-row.active {
+      display: flex;
+    }
+
+    .custom-month-picker-row input[type="month"] {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 10px;
+      background: var(--card);
+    }
+
+    .btn-apply-month {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #090b10;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    body:not([data-theme="dark"]) .btn-apply-month {
+      color: #ffffff;
+    }
+
+    .btn-cancel-month {
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .budget-input-row {
+      display: none;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .budget-input-row.active {
+      display: flex;
+    }
+
+    .budget-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .budget-input-wrap input {
+      padding-left: 52px;
+      font-weight: 700;
+    }
+
+    .budget-unit {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .btn-save-budget {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #090b10;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    body:not([data-theme="dark"]) .btn-save-budget {
+      color: #ffffff;
+    }
+
+    .budget-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .budget-stat-box {
+      background: var(--item-bg);
+      border: 1px solid var(--item-border);
+      border-radius: 12px;
+      padding: 8px 9px;
+    }
+
+    .budget-stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .budget-stat-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .budget-stat-val.remaining-ok {
+      color: var(--success);
+    }
+
+    .budget-stat-val.remaining-warn {
+      color: var(--warning);
+    }
+
+    .budget-stat-val.remaining-over {
+      color: var(--danger);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--progress-track);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--item-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .progress-fill.warn {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .progress-fill.over {
+      background: linear-gradient(90deg, #ef4444, #fb7185);
+    }
+
+    .progress-meta {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .budget-unset-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--item-bg);
+      border: 1px dashed var(--item-border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      text-align: center;
+    }
+
+    .budget-unset-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* المبلغ والفئة بنظام مربعات متناسقة */
+    .row-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .square-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .square-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .square-box label {
+      margin-bottom: 6px;
+    }
+
+    .square-box input,
+    .square-box select {
+      padding: 8px 10px;
+      font-size: 15px;
+      border-radius: 10px;
+      background: var(--card);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .optional-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--soft-muted);
+      margin-right: 2px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--card);
+    }
+
+    textarea.auto-expand {
+      resize: none;
+      overflow-y: hidden;
+      min-height: 44px;
+      line-height: 1.45;
+    }
+
+    .custom-cat-box {
+      margin-bottom: 12px;
+      display: none;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .custom-cat-box.active {
+      display: block;
+    }
+
+    .custom-cat-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* صندوق تصوير / اختيار وصل الشراء من المعرض */
+    .receipt-box {
+      background: var(--item-bg);
+      border: 1px dashed var(--item-border);
+      border-radius: 13px;
+      padding: 11px;
+    }
+
+    .receipt-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-receipt {
+      flex: 1;
+      min-width: 118px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--item-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-receipt-remove {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--item-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .receipt-preview-wrap {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .receipt-preview-wrap.active {
+      display: flex;
+    }
+
+    .receipt-thumb {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--item-border);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .receipt-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .btn-add {
+      width: 100%;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #090b10;
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 4px;
+      font-family: inherit;
+    }
+
+    body:not([data-theme="dark"]) .btn-add {
+      color: #ffffff;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* رأس سجل المشتريات + زر إضافة سريع + تثبيت شريط التصفية */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .list-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .list-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .btn-quick-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: var(--btn-grad);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-reset-filters {
+      display: none;
+      border: 1px solid var(--item-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn-reset-filters.visible {
+      display: inline-block;
+    }
+
+    .sticky-filter-zone {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: var(--sticky-bg);
+      backdrop-filter: blur(8px);
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--item-border);
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .filter-bar select {
+      padding: 9px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 11px;
+      background: var(--card);
+      border-color: var(--item-border);
+    }
+
+    .search-full-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--item-border);
+      border-radius: 12px;
+      padding: 2px 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-full-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--muted);
+      margin-left: 6px;
+      user-select: none;
+    }
+
+    .search-full-box input[type="search"] {
+      border: none;
+      background: transparent;
+      padding: 9px 4px;
+      font-size: 13.5px;
+      width: 100%;
+    }
+
+    .search-full-box input[type="search"]:focus {
+      outline: none;
+      background: transparent;
+    }
+
+    .btn-clear-search {
+      display: none;
+      border: none;
+      background: var(--item-border);
+      color: var(--text);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .btn-clear-search.visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filtered-month-summary {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 7px;
+    }
+
+    .filtered-month-summary:empty {
+      display: none;
+    }
+
+    .purchase-scroll-area {
+      max-height: 460px;
+      overflow-y: auto;
+      padding-left: 3px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .day-group {
+      margin-bottom: 14px;
+    }
+
+    .day-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .day-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--sticky-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--item-border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .day-total {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .purchase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .purchase-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px 13px;
+      background: var(--item-bg);
+      border: 1px solid var(--item-border);
+      border-radius: 14px;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .purchase-item.is-latest {
+      border-right: 3px solid var(--accent);
+    }
+
+    .purchase-item:hover {
+      border-color: var(--accent);
+    }
+
+    .purchase-item:active {
+      transform: scale(0.992);
+    }
+
+    .purchase-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .purchase-place {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .purchase-cat-pay {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .cat-pill {
+      display: inline-block;
+      background: var(--cat-soft);
+      color: var(--cat-color);
+      border: 1px solid var(--item-border);
+      font-weight: 700;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .pay-inline-tag {
+      font-weight: 700;
+      color: var(--text);
+      background: var(--note-bg);
+      border: 1px solid var(--item-border);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    .purchase-datetime-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .time-dot {
+      display: inline-block;
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 999px;
+      background-color: var(--dot-color);
+      margin-left: 3px;
+      flex-shrink: 0;
+    }
+
+    .receipt-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+
+    .purchase-note-snippet {
+      margin-top: 1px;
+      font-size: 12.5px;
+      color: var(--text);
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      padding: 6px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .purchase-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .purchase-amount {
+      font-weight: 900;
+      font-size: 19px;
+      color: var(--text);
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+
+    .purchase-amount span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .item-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .btn-edit {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--item-border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn-delete {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--item-border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 10px;
+      font-size: 13.5px;
+      background: var(--item-bg);
+      border: 1px dashed var(--item-border);
+      border-radius: 14px;
+    }
+
+    .footer-actions {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(251, 113, 133, 0.5);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* الإعدادات المنظمة بقوائم قابلة للفتح */
+    .accordion-card {
+      background: var(--card);
+      border-radius: 16px;
+      margin-bottom: 11px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 15px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+    }
+
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .accordion-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .accordion-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .accordion-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .accordion-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .accordion-chevron {
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-card.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 15px 15px;
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+    }
+
+    .accordion-card.open .accordion-body {
+      display: block;
+    }
+
+    .about-copy {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .about-copy:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .payment-rename-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .payment-rename-item label {
+      font-size: 11.5px;
+      margin-bottom: 4px;
+    }
+
+    .payment-rename-item input {
+      padding: 9px 10px;
+      font-size: 13.5px;
+    }
+
+    .theme-segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--input-bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .theme-opt-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .theme-opt-btn.active {
+      background: var(--accent);
+      color: #090b10;
+      font-weight: 800;
+    }
+
+    body:not([data-theme="dark"]) .theme-opt-btn.active {
+      color: #ffffff;
+    }
+
+    .settings-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-secondary-soft {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-backup {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-backup.json-btn,
+    .btn-backup.import-blue-btn {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-backup.csv-btn {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .single-month-export-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .single-month-export-box select {
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 10px;
+      background: var(--input-bg);
+    }
+
+    .btn-export-single-month {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      min-height: 16px;
+    }
+
+    .developer-credit {
+      text-align: center;
+      padding: 14px;
+      margin-top: 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .developer-credit-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .developer-credit-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* شريط التنقل السفلي المصغّر والمنسق */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 5px 16px calc(5px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nav-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 4px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.9;
+    }
+
+    .nav-tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.22);
+      font-weight: 800;
+    }
+
+    /* نوافذ منبثقة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .btn-close-modal {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .modal-date {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-save-edit {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #090b10;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    body:not([data-theme="dark"]) .btn-save-edit {
+      color: #ffffff;
+    }
+
+    .btn-delete-modal {
+      padding: 12px 14px;
+      border: 1px solid var(--item-border);
+      border-radius: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-cancel-edit {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .confirm-desc {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .confirm-desc strong {
+      color: var(--text);
+    }
+
+    /* عارض صورة الوصل بالحجم الكامل */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1200;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 95vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #111;
+    }
+
+    .btn-close-lightbox {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 id="appHeading">مصروفاتي</h1>
+      <span class="count-pill" id="itemsCountBadge">0 عملية</span>
+    </div>
+
+    <!-- الصفحة الأولى: الرئيسية -->
+    <section class="page-view active" id="viewHome" aria-label="الرئيسية">
+      <div class="total-card">
+        <div class="total-label">إجمالي المشتريات</div>
+        <div class="total-amount">
+          <span id="totalAmount">0.00</span>
+          <span class="currency-badge currency-label">ILS</span>
+        </div>
+        <div class="payment-summary" id="paymentSummary"></div>
+      </div>
+
+      <!-- الميزانية الشهرية محفوظة لكل شهر على حدة -->
+      <div class="card" id="budgetCard">
+        <div class="budget-top">
+          <h2 class="budget-title">الميزانية الشهرية</h2>
+          <div class="budget-controls-group">
+            <select class="month-select" id="budgetMonthSelect" aria-label="اختر الشهر لمراجعة ميزانيته"></select>
+            <button
+              type="button"
+              class="btn-edit-budget"
+              id="editBudgetBtn"
+              title="تعديل ميزانية الشهر المحدد"
+              aria-label="تعديل ميزانية الشهر المحدد"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="custom-month-picker-row" id="customMonthPickerRow">
+          <input type="month" id="customMonthPickerInput" aria-label="اختر شهراً قادماً أو سابقاً" />
+          <button type="button" class="btn-apply-month" id="applyCustomMonthBtn">اعتماد</button>
+          <button type="button" class="btn-cancel-month" id="cancelCustomMonthBtn">إلغاء</button>
+        </div>
+
+        <div class="budget-input-row" id="budgetInputRow">
+          <div class="budget-input-wrap">
+            <input
+              type="number"
+              id="monthlyBudgetInput"
+              inputmode="decimal"
+              step="1"
+              min="0"
+              placeholder="ميزانية الشهر المحدد (مثال: 2000)"
+            />
+            <span class="budget-unit currency-label">ILS</span>
+          </div>
+          <button type="button" class="btn-save-budget" id="saveBudgetBtn">حفظ</button>
+        </div>
+
+        <div id="budgetTrackerContent"></div>
+      </div>
+
+      <!-- زر فتح واجهة عملية شراء جديدة -->
+      <button type="button" class="btn-open-new" id="openNewPurchaseBtn">
+        <span>+</span>
+        <span>عملية شراء جديدة</span>
+      </button>
+
+      <!-- بانر إشعار العمليات (يظهر لمدة 3 ثوانٍ تحت زر الإضافة) -->
+      <div class="toast-banner" id="actionToastBanner" role="status" aria-live="polite">
+        <span id="actionToastText"></span>
+        <button type="button" class="toast-action-btn" id="scrollToListBtn" style="display: none;">عرض في السجل</button>
+      </div>
+
+      <!-- مشتريات آخر 7 أيام في بوكس سكرول -->
+      <div class="card">
+        <div class="section-heading-row">
+          <h2 class="section-heading">مشتريات آخر 7 أيام</h2>
+          <button type="button" class="link-inline-btn" id="goToHistoryFromHomeBtn">السجل الكامل ←</button>
+        </div>
+        <div id="weeklyDigestContent"></div>
+      </div>
+    </section>
+
+    <!-- الصفحة الثانية: السجل الكامل -->
+    <section class="page-view" id="viewHistory" aria-label="سجل المشتريات">
+      <div class="card" id="purchasesCard">
+        <div class="list-header">
+          <h2 class="list-title">سجل المشتريات</h2>
+          <div class="list-header-actions">
+            <button type="button" class="btn-reset-filters" id="resetFiltersBtn">إعادة ضبط</button>
+            <button type="button" class="btn-quick-add" id="quickAddFromHistoryBtn">
+              <span>+</span>
+              <span>إضافة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sticky-filter-zone">
+          <div class="filter-bar">
+            <select id="filterMonthSelect" aria-label="تصفية المشتريات حسب الشهر">
+              <option value="ALL">كل الأشهر</option>
+            </select>
+            <select id="filterCategory">
+              <option value="ALL">كل الفئات</option>
+            </select>
+            <select id="filterPayment" aria-label="تصفية حسب طريقة الدفع"></select>
+          </div>
+
+          <div class="search-full-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="search" id="searchInput" placeholder="بحث بالمكان أو الملاحظة..." />
+            <button type="button" class="btn-clear-search" id="clearSearchBtn" aria-label="مسح البحث">×</button>
+          </div>
+
+          <div class="filtered-month-summary" id="filteredMonthSummary"></div>
+        </div>
+
+        <div class="purchase-scroll-area" id="expenseList"></div>
+
+        <div class="footer-actions" id="clearContainer" style="display: none;">
+          <button type="button" class="btn-clear" id="clearAllBtn">مسح جميع المشتريات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- الصفحة الثالثة: الإعدادات الرسمية -->
+    <section class="page-view" id="viewSettings" aria-label="الإعدادات">
+      <!-- قسم 1: الهوية والعملة والمظهر -->
+      <div class="accordion-card" id="accIdentity">
+        <button type="button" class="accordion-trigger" data-acc-target="accIdentity" aria-expanded="false">
+          <span class="accordion-trigger-left">
+            <span class="accordion-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </span>
+            <span class="accordion-title-group">
+              <span class="accordion-title">الهوية والعملة والمظهر</span>
+              <span class="accordion-sub">اسم التطبيق، العملة، والوضع الفاتح أو الداكن</span>
+            </span>
+          </span>
+          <span class="accordion-chevron" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div class="accordion-body">
+          <div class="settings-grid">
+            <div>
+              <label for="appNameSettingInput">اسم التطبيق</label>
+              <input type="text" id="appNameSettingInput" maxlength="30" placeholder="مصروفاتي" />
+            </div>
+            <div>
+              <label for="currencySettingInput">العملة الافتراضية</label>
+              <input
+                type="text"
+                id="currencySettingInput"
+                list="currencySuggestions"
+                maxlength="8"
+                placeholder="ILS"
+              />
+              <datalist id="currencySuggestions">
+                <option value="ILS"></option>
+                <option value="USD"></option>
+                <option value="JOD"></option>
+                <option value="EUR"></option>
+                <option value="SAR"></option>
+                <option value="AED"></option>
+                <option value="EGP"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <label>المظهر / الوضع الداكن</label>
+          <div class="theme-segmented" role="group" aria-label="اختيار المظهر">
+            <button type="button" class="theme-opt-btn" data-theme-mode="system">تلقائي (الجهاز)</button>
+            <button type="button" class="theme-opt-btn" data-theme-mode="light">فاتح</button>
+            <button type="button" class="theme-opt-btn" data-theme-mode="dark">داكن</button>
+          </div>
+
+          <div class="settings-actions">
+            <button type="button" class="btn-save-budget" id="saveSettingsBtn" style="flex: 1;">حفظ الإعدادات</button>
+            <button type="button" class="btn-secondary-soft" id="resetSettingsBtn">استعادة الافتراضي</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم 2: تخصيص مسميات طرق الدفع -->
+      <div class="accordion-card" id="accPayments">
+        <button type="button" class="accordion-trigger" data-acc-target="accPayments" aria-expanded="false">
+          <span class="accordion-trigger-left">
+            <span class="accordion-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                <line x1="1" y1="10" x2="23" y2="10"></line>
+              </svg>
+            </span>
+            <span class="accordion-title-group">
+              <span class="accordion-title">مسميات طرق الدفع</span>
+              <span class="accordion-sub">تخصيص الأسماء لتناسب بلدك أو عملتك</span>
+            </span>
+          </span>
+          <span class="accordion-chevron" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div class="accordion-body">
+          <div class="payment-rename-grid" id="paymentRenameGrid"></div>
+          <div class="settings-actions">
+            <button type="button" class="btn-save-budget" id="savePaymentsOnlyBtn" style="flex: 1;">حفظ المسميات</button>
+            <button type="button" class="btn-secondary-soft" id="resetPaymentLabelsBtn">استعادة الافتراضي</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم 3: النسخ الاحتياطي وتصدير البيانات -->
+      <div class="accordion-card" id="accBackup">
+        <button type="button" class="accordion-trigger" data-acc-target="accBackup" aria-expanded="false">
+          <span class="accordion-trigger-left">
+            <span class="accordion-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </span>
+            <span class="accordion-title-group">
+              <span class="accordion-title">النسخ الاحتياطي وتصدير البيانات</span>
+              <span class="accordion-sub">تصدير واستيراد JSON وتصدير تقارير CSV</span>
+            </span>
+          </span>
+          <span class="accordion-chevron" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div class="accordion-body">
+          <div class="backup-grid">
+            <button type="button" class="btn-backup json-btn" id="exportJsonBtn">تصدير JSON</button>
+            <button type="button" class="btn-backup import-blue-btn" id="importJsonBtn">استيراد JSON</button>
+            <button type="button" class="btn-backup csv-btn" id="exportCsvBtn">تصدير كل الأشهر CSV</button>
+          </div>
+
+          <div class="single-month-export-box">
+            <select id="exportSingleMonthSelect" aria-label="اختر شهراً لتصديره إلى CSV"></select>
+            <button type="button" class="btn-export-single-month" id="exportSingleMonthCsvBtn">تصدير الشهر CSV</button>
+          </div>
+
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" />
+          <div class="status-msg" id="backupStatus"></div>
+        </div>
+      </div>
+
+      <!-- قسم 4: من نحن -->
+      <div class="accordion-card" id="accAbout">
+        <button type="button" class="accordion-trigger" data-acc-target="accAbout" aria-expanded="false">
+          <span class="accordion-trigger-left">
+            <span class="accordion-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </span>
+            <span class="accordion-title-group">
+              <span class="accordion-title">من نحن</span>
+              <span class="accordion-sub">نبذة عن التطبيق والخصوصية وطريقة العمل</span>
+            </span>
+          </span>
+          <span class="accordion-chevron" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div class="accordion-body">
+          <p class="about-copy">
+            <strong>مصروفاتي</strong> أداة شخصية سريعة وبسيطة لتسجيل المشتريات اليومية، متابعة الميزانية الشهرية لكل شهر على حدة، وإرفاق صور الوصول بضغطة زر.
+          </p>
+          <p class="about-copy">
+            <strong>الخصوصية:</strong> جميع بياناتك وميزانياتك وصور الوصول تُحفظ محلياً على متصفح جهازك، ويمكنك تصدير نسخة احتياطية بصيغة JSON أو CSV في أي وقت.
+          </p>
+        </div>
+      </div>
+
+      <!-- بطاقة المطور في نهاية الإعدادات -->
+      <div class="developer-credit">
+        <span class="developer-credit-label">تم تطوير هذا التطبيق بواسطة</span>
+        <span class="developer-credit-name">م.زهير الهبيل</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- شريط التنقل السفلي المصغّر والمنسق -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab-btn active" data-tab-target="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+
+      <button type="button" class="nav-tab-btn" data-tab-target="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="13" y2="17"></line>
+        </svg>
+        <span>السجل</span>
+      </button>
+
+      <button type="button" class="nav-tab-btn" data-tab-target="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>الإعدادات</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- نافذة تأكيد واضحة للحذف الجماعي أو استيراد البيانات -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmModalTitle">تأكيد الإجراء</h3>
+        <button type="button" class="btn-close-modal" id="closeConfirmModalBtn" aria-label="إغلاق">×</button>
+      </div>
+      <p class="confirm-desc" id="confirmModalDesc"></p>
+      <div class="modal-actions" id="confirmModalActions"></div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة عملية شراء جديدة -->
+  <div class="modal-backdrop" id="newPurchaseModal" role="dialog" aria-modal="true" aria-labelledby="newModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="newModalTitle">عملية شراء جديدة</h3>
+        <button type="button" class="btn-close-modal" id="closeNewModalBtn" aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="expenseForm">
+        <div class="row-grid">
+          <div class="square-box">
+            <label for="amount">المبلغ (<span class="currency-label">ILS</span>)</label>
+            <input
+              type="number"
+              id="amount"
+              inputmode="decimal"
+              step="0.01"
+              min="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <div class="square-box">
+            <label for="category">الفئة</label>
+            <select id="category"></select>
+          </div>
+        </div>
+
+        <div class="custom-cat-box" id="customCategoryBox">
+          <label for="customCategory">اسم الفئة الجديدة</label>
+          <input type="text" id="customCategory" placeholder="اكتب اسم الفئة..." />
+          <div class="custom-cat-hint" id="customCategoryHint"></div>
+        </div>
+
+        <div class="field">
+          <label for="place">مكان الشراء</label>
+          <input type="text" id="place" placeholder="مثال: سوبرماركت، كافيه، صيدلية..." required />
+        </div>
+
+        <div class="field">
+          <label for="note">الملاحظة <span class="optional-tag">(اختياري)</span></label>
+          <textarea
+            id="note"
+            class="auto-expand"
+            rows="1"
+            placeholder="اكتب ملاحظتك"
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="paymentMethod">طريقة الشراء</label>
+          <select id="paymentMethod"></select>
+        </div>
+
+        <div class="field">
+          <label>وصل الشراء <span class="optional-tag">(اختياري - يُضغط تلقائياً)</span></label>
+          <div class="receipt-box">
+            <div class="receipt-actions">
+              <button type="button" class="btn-receipt" id="chooseGalleryBtn">من المعرض / ملف</button>
+              <button type="button" class="btn-receipt" id="takePhotoBtn">تصوير بالكاميرا</button>
+              <button type="button" class="btn-receipt-remove" id="removeNewReceiptBtn" style="display: none;">إزالة</button>
+            </div>
+            <input
+              type="file"
+              id="receiptGalleryInput"
+              accept="image/*"
+              style="display: none;"
+            />
+            <input
+              type="file"
+              id="receiptCameraInput"
+              accept="image/*"
+              capture="environment"
+              style="display: none;"
+            />
+            <div class="receipt-preview-wrap" id="newReceiptPreviewWrap">
+              <img id="newReceiptThumb" class="receipt-thumb" alt="معاينة الوصل" />
+              <div class="receipt-meta" id="newReceiptMeta"></div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-add">إضافة عملية شراء جديدة</button>
+        <div class="form-feedback" id="modalFormFeedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة عرض وتعديل تفاصيل عملية الشراء -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">تفاصيل وتعديل العملية</h3>
+        <button type="button" class="btn-close-modal" id="closeModalBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-date" id="modalDateText"></div>
+
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+
+        <div class="row-grid">
+          <div class="square-box">
+            <label for="editAmount">المبلغ (<span class="currency-label">ILS</span>)</label>
+            <input
+              type="number"
+              id="editAmount"
+              inputmode="decimal"
+              step="0.01"
+              min="0.01"
+              required
+            />
+          </div>
+
+          <div class="square-box">
+            <label for="editCategory">الفئة</label>
+            <input type="text" id="editCategory" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="editPlace">مكان الشراء</label>
+          <input type="text" id="editPlace" required />
+        </div>
+
+        <div class="field">
+          <label for="editPaymentMethod">طريقة الشراء</label>
+          <select id="editPaymentMethod"></select>
+        </div>
+
+        <div class="field">
+          <label for="editNote">الملاحظة كاملة <span class="optional-tag">(اختياري)</span></label>
+          <textarea
+            id="editNote"
+            class="auto-expand"
+            rows="2"
+            placeholder="اكتب ملاحظتك"
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label>وصل الشراء <span class="optional-tag">(اختياري)</span></label>
+          <div class="receipt-box">
+            <div class="receipt-actions">
+              <button type="button" class="btn-receipt" id="editGalleryReceiptBtn">من المعرض</button>
+              <button type="button" class="btn-receipt" id="editCameraReceiptBtn">تصوير وصل</button>
+              <button type="button" class="btn-receipt-remove" id="editRemoveReceiptBtn" style="display: none;">حذف الوصل</button>
+            </div>
+            <input
+              type="file"
+              id="editGalleryInput"
+              accept="image/*"
+              style="display: none;"
+            />
+            <input
+              type="file"
+              id="editReceiptInput"
+              accept="image/*"
+              capture="environment"
+              style="display: none;"
+            />
+            <div class="receipt-preview-wrap" id="editReceiptPreviewWrap">
+              <img id="editReceiptThumb" class="receipt-thumb" alt="وصل العملية" />
+              <div class="receipt-meta" id="editReceiptMeta"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-save-edit">حفظ التعديلات</button>
+          <button type="button" class="btn-delete-modal" id="deleteFromModalBtn">حذف العملية</button>
+          <button type="button" class="btn-cancel-edit" id="cancelEditBtn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة عرض صورة الوصل بالحجم الكامل -->
+  <div class="lightbox-backdrop" id="lightboxModal">
+    <div class="lightbox-box">
+      <img id="lightboxImg" alt="صورة الوصل" />
+      <button type="button" class="btn-close-lightbox" id="closeLightboxBtn">إغلاق الصورة</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "my_iphone_expenses_v5";
+    const CATEGORIES_KEY = "my_iphone_categories_v3";
+    const BUDGETS_BY_MONTH_KEY = "my_iphone_budgets_by_month_ils_v1";
+    const LEGACY_BUDGET_KEY = "my_iphone_monthly_budget_ils_v1";
+    const PREFS_KEY = "my_iphone_prefs_v2";
+    const DEFAULT_CATEGORIES = ["تسوق", "طعام وشراب", "مواصلات", "فواتير", "أخرى"];
+    const DEFAULT_PAYMENT_METHODS = [
+      { id: "bank", label: "بنك فلسطين" },
+      { id: "palpay", label: "محفظة بال باي" },
+      { id: "jawwalpay", label: "محفظة جوال باي" },
+      { id: "cash", label: "كاش" },
+      { id: "other", label: "أخرى" }
+    ];
+    const DEFAULT_PREFS = {
+      appName: "مصروفاتي",
+      currency: "ILS",
+      theme: "system",
+      paymentLabels: DEFAULT_PAYMENT_METHODS.reduce((acc, m) => {
+        acc[m.id] = m.label;
+        return acc;
+      }, {})
+    };
+
+    const CAT_SAVE_PERMANENT = "__SAVE_PERMANENT__";
+    const CAT_ONE_TIME = "__ONE_TIME__";
+    const PICK_CUSTOM_MONTH = "__PICK_CUSTOM_MONTH__";
+
+    const viewHome = document.getElementById("viewHome");
+    const viewHistory = document.getElementById("viewHistory");
+    const viewSettings = document.getElementById("viewSettings");
+    const navTabBtns = Array.from(document.querySelectorAll(".nav-tab-btn"));
+    const goToHistoryFromHomeBtn = document.getElementById("goToHistoryFromHomeBtn");
+    const quickAddFromHistoryBtn = document.getElementById("quickAddFromHistoryBtn");
+
+    const accordionTriggers = Array.from(document.querySelectorAll(".accordion-trigger"));
+    const appHeading = document.getElementById("appHeading");
+    const appNameSettingInput = document.getElementById("appNameSettingInput");
+    const currencySettingInput = document.getElementById("currencySettingInput");
+    const paymentRenameGrid = document.getElementById("paymentRenameGrid");
+    const savePaymentsOnlyBtn = document.getElementById("savePaymentsOnlyBtn");
+    const resetPaymentLabelsBtn = document.getElementById("resetPaymentLabelsBtn");
+    const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+    const resetSettingsBtn = document.getElementById("resetSettingsBtn");
+    const themeBtns = Array.from(document.querySelectorAll(".theme-opt-btn"));
+
+    const budgetMonthSelect = document.getElementById("budgetMonthSelect");
+    const customMonthPickerRow = document.getElementById("customMonthPickerRow");
+    const customMonthPickerInput = document.getElementById("customMonthPickerInput");
+    const applyCustomMonthBtn = document.getElementById("applyCustomMonthBtn");
+    const cancelCustomMonthBtn = document.getElementById("cancelCustomMonthBtn");
+    const editBudgetBtn = document.getElementById("editBudgetBtn");
+    const budgetInputRow = document.getElementById("budgetInputRow");
+    const monthlyBudgetInput = document.getElementById("monthlyBudgetInput");
+    const saveBudgetBtn = document.getElementById("saveBudgetBtn");
+    const budgetTrackerContentEl = document.getElementById("budgetTrackerContent");
+
+    const openNewPurchaseBtn = document.getElementById("openNewPurchaseBtn");
+    const newPurchaseModal = document.getElementById("newPurchaseModal");
+    const closeNewModalBtn = document.getElementById("closeNewModalBtn");
+    const modalFormFeedback = document.getElementById("modalFormFeedback");
+    const actionToastBanner = document.getElementById("actionToastBanner");
+    const actionToastText = document.getElementById("actionToastText");
+    const scrollToListBtn = document.getElementById("scrollToListBtn");
+
+    const weeklyDigestContent = document.getElementById("weeklyDigestContent");
+
+    const form = document.getElementById("expenseForm");
+    const amountInput = document.getElementById("amount");
+    const categorySelect = document.getElementById("category");
+    const customCategoryBox = document.getElementById("customCategoryBox");
+    const customCategoryInput = document.getElementById("customCategory");
+    const customCategoryHint = document.getElementById("customCategoryHint");
+    const placeInput = document.getElementById("place");
+    const noteTextarea = document.getElementById("note");
+    const paymentMethodSelect = document.getElementById("paymentMethod");
+
+    const chooseGalleryBtn = document.getElementById("chooseGalleryBtn");
+    const receiptGalleryInput = document.getElementById("receiptGalleryInput");
+    const takePhotoBtn = document.getElementById("takePhotoBtn");
+    const receiptCameraInput = document.getElementById("receiptCameraInput");
+    const removeNewReceiptBtn = document.getElementById("removeNewReceiptBtn");
+    const newReceiptPreviewWrap = document.getElementById("newReceiptPreviewWrap");
+    const newReceiptThumb = document.getElementById("newReceiptThumb");
+    const newReceiptMeta = document.getElementById("newReceiptMeta");
+
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const filterCategorySelect = document.getElementById("filterCategory");
+    const filterPaymentSelect = document.getElementById("filterPayment");
+    const filterMonthSelect = document.getElementById("filterMonthSelect");
+    const filteredMonthSummary = document.getElementById("filteredMonthSummary");
+
+    const expenseListEl = document.getElementById("expenseList");
+    const totalAmountEl = document.getElementById("totalAmount");
+    const paymentSummaryEl = document.getElementById("paymentSummary");
+    const itemsCountBadge = document.getElementById("itemsCountBadge");
+    const clearContainerEl = document.getElementById("clearContainer");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const importJsonBtn = document.getElementById("importJsonBtn");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const exportSingleMonthSelect = document.getElementById("exportSingleMonthSelect");
+    const exportSingleMonthCsvBtn = document.getElementById("exportSingleMonthCsvBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const backupStatusEl = document.getElementById("backupStatus");
+
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmModalTitle = document.getElementById("confirmModalTitle");
+    const confirmModalDesc = document.getElementById("confirmModalDesc");
+    const confirmModalActions = document.getElementById("confirmModalActions");
+    const closeConfirmModalBtn = document.getElementById("closeConfirmModalBtn");
+
+    const detailModal = document.getElementById("detailModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const deleteFromModalBtn = document.getElementById("deleteFromModalBtn");
+    const editForm = document.getElementById("editForm");
+    const modalDateText = document.getElementById("modalDateText");
+    const editIdInput = document.getElementById("editId");
+    const editAmountInput = document.getElementById("editAmount");
+    const editCategoryInput = document.getElementById("editCategory");
+    const editPlaceInput = document.getElementById("editPlace");
+    const editPaymentMethodSelect = document.getElementById("editPaymentMethod");
+    const editNoteTextarea = document.getElementById("editNote");
+    const editGalleryReceiptBtn = document.getElementById("editGalleryReceiptBtn");
+    const editGalleryInput = document.getElementById("editGalleryInput");
+    const editCameraReceiptBtn = document.getElementById("editCameraReceiptBtn");
+    const editRemoveReceiptBtn = document.getElementById("editRemoveReceiptBtn");
+    const editReceiptInput = document.getElementById("editReceiptInput");
+    const editReceiptPreviewWrap = document.getElementById("editReceiptPreviewWrap");
+    const editReceiptThumb = document.getElementById("editReceiptThumb");
+    const editReceiptMeta = document.getElementById("editReceiptMeta");
+
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+
+    let pendingNewReceipt = null;
+    let editingReceipt = null;
+    let closeNewModalTimer = null;
+    let toastBannerTimer = null;
+    let activeTab = "home";
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const mergedLabels = { ...DEFAULT_PREFS.paymentLabels };
+        if (parsed.paymentLabels && typeof parsed.paymentLabels === "object") {
+          DEFAULT_PAYMENT_METHODS.forEach((m) => {
+            const customVal = String(parsed.paymentLabels[m.id] ?? "").trim();
+            if (customVal) mergedLabels[m.id] = customVal;
+          });
+        }
+        return {
+          appName: (parsed.appName || DEFAULT_PREFS.appName).trim() || DEFAULT_PREFS.appName,
+          currency: (parsed.currency || DEFAULT_PREFS.currency).trim() || DEFAULT_PREFS.currency,
+          theme: ["system", "light", "dark"].includes(parsed.theme) ? parsed.theme : DEFAULT_PREFS.theme,
+          paymentLabels: mergedLabels
+        };
+      } catch {
+        return {
+          ...DEFAULT_PREFS,
+          paymentLabels: { ...DEFAULT_PREFS.paymentLabels }
+        };
+      }
+    }
+
+    function savePrefs(nextPrefs) {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(nextPrefs));
+    }
+
+    let prefs = loadPrefs();
+    let draftThemeMode = prefs.theme;
+
+    accordionTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = document.getElementById(btn.dataset.accTarget);
+        if (!card) return;
+        const willOpen = !card.classList.contains("open");
+        card.classList.toggle("open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    function getPaymentLabelList() {
+      return DEFAULT_PAYMENT_METHODS.map((m) => prefs.paymentLabels[m.id] || m.label);
+    }
+
+    function normalizePaymentMethodName(rawMethod) {
+      const val = String(rawMethod || "").trim();
+      const idx = DEFAULT_PAYMENT_METHODS.findIndex(
+        (m) => m.label === val || (prefs.paymentLabels[m.id] && prefs.paymentLabels[m.id] === val)
+      );
+      if (idx !== -1) {
+        return prefs.paymentLabels[DEFAULT_PAYMENT_METHODS[idx].id] || DEFAULT_PAYMENT_METHODS[idx].label;
+      }
+      return val || (prefs.paymentLabels.cash || "كاش");
+    }
+
+    function syncPaymentSelects() {
+      const labels = getPaymentLabelList();
+      const optionsHtml = labels
+        .map((lbl) => `<option value="${escapeAttr(lbl)}">${escapeHTML(lbl)}</option>`)
+        .join("");
+
+      const prevNewVal = normalizePaymentMethodName(paymentMethodSelect.value);
+      paymentMethodSelect.innerHTML = optionsHtml;
+      paymentMethodSelect.value = labels.includes(prevNewVal) ? prevNewVal : labels[0];
+
+      const prevFilterVal = filterPaymentSelect.value || "ALL";
+      filterPaymentSelect.innerHTML = `<option value="ALL">كل الطرق</option>` + optionsHtml;
+      if (prevFilterVal !== "ALL") {
+        const mappedFilter = normalizePaymentMethodName(prevFilterVal);
+        filterPaymentSelect.value = labels.includes(mappedFilter) ? mappedFilter : "ALL";
+      }
+
+      const prevEditVal = normalizePaymentMethodName(editPaymentMethodSelect.value);
+      editPaymentMethodSelect.innerHTML = optionsHtml;
+      editPaymentMethodSelect.value = labels.includes(prevEditVal) ? prevEditVal : labels[0];
+    }
+
+    function renderPaymentRenameInputs() {
+      paymentRenameGrid.innerHTML = DEFAULT_PAYMENT_METHODS.map((m) => {
+        const currentVal = prefs.paymentLabels[m.id] || m.label;
+        return `
+          <div class="payment-rename-item">
+            <label for="payRename_${escapeAttr(m.id)}">الأصل: ${escapeHTML(m.label)}</label>
+            <input
+              type="text"
+              id="payRename_${escapeAttr(m.id)}"
+              data-pay-id="${escapeAttr(m.id)}"
+              maxlength="24"
+              value="${escapeAttr(currentVal)}"
+            />
+          </div>
+        `;
+      }).join("");
+    }
+
+    function readDraftPaymentLabels() {
+      const next = { ...DEFAULT_PREFS.paymentLabels };
+      DEFAULT_PAYMENT_METHODS.forEach((m) => {
+        const inputEl = document.getElementById(`payRename_${m.id}`);
+        const typed = inputEl ? inputEl.value.trim() : "";
+        next[m.id] = typed || m.label;
+      });
+      return next;
+    }
+
+    function applyPaymentLabelsSave() {
+      prefs.paymentLabels = readDraftPaymentLabels();
+      savePrefs(prefs);
+      syncPaymentSelects();
+      render();
+      showToast("added", "تم حفظ مسميات طرق الدفع بنجاح.", false);
+    }
+
+    savePaymentsOnlyBtn.addEventListener("click", applyPaymentLabelsSave);
+
+    resetPaymentLabelsBtn.addEventListener("click", () => {
+      prefs.paymentLabels = { ...DEFAULT_PREFS.paymentLabels };
+      savePrefs(prefs);
+      renderPaymentRenameInputs();
+      syncPaymentSelects();
+      render();
+      showToast("added", "تمت استعادة مسميات طرق الدفع الافتراضية.", false);
+    });
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      viewHome.classList.toggle("active", tabName === "home");
+      viewHistory.classList.toggle("active", tabName === "history");
+      viewSettings.classList.toggle("active", tabName === "settings");
+      itemsCountBadge.classList.toggle("hidden", tabName === "settings");
+
+      navTabBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tabTarget === tabName);
+      });
+
+      if (tabName === "settings") {
+        appNameSettingInput.value = prefs.appName;
+        currencySettingInput.value = prefs.currency;
+        renderPaymentRenameInputs();
+        draftThemeMode = prefs.theme;
+        applyThemeMode(draftThemeMode);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchTab(btn.dataset.tabTarget || "home");
+      });
+    });
+
+    goToHistoryFromHomeBtn.addEventListener("click", () => {
+      switchTab("history");
+    });
+
+    quickAddFromHistoryBtn.addEventListener("click", () => {
+      openNewPurchaseModal();
+    });
+
+    scrollToListBtn.addEventListener("click", () => {
+      switchTab("history");
+    });
+
+    const systemDarkMedia = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+    function applyThemeMode(mode) {
+      const effectiveMode = mode || prefs.theme;
+      let isDark = effectiveMode === "dark";
+      if (effectiveMode === "system") {
+        isDark = Boolean(systemDarkMedia && systemDarkMedia.matches);
+      }
+      document.body.dataset.theme = isDark ? "dark" : "light";
+      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+
+      themeBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.themeMode === draftThemeMode);
+      });
+    }
+
+    if (systemDarkMedia && systemDarkMedia.addEventListener) {
+      systemDarkMedia.addEventListener("change", () => {
+        if (prefs.theme === "system") applyThemeMode("system");
+      });
+    }
+
+    function syncBrandingUI() {
+      document.title = prefs.appName;
+      appHeading.textContent = prefs.appName;
+      const metaTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+      if (metaTitle) metaTitle.setAttribute("content", prefs.appName);
+
+      document.querySelectorAll(".currency-label").forEach((el) => {
+        el.textContent = prefs.currency;
+      });
+    }
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftThemeMode = btn.dataset.themeMode || "system";
+        applyThemeMode(draftThemeMode);
+      });
+    });
+
+    saveSettingsBtn.addEventListener("click", () => {
+      const nextName = (appNameSettingInput.value || "").trim() || DEFAULT_PREFS.appName;
+      const nextCurr = (currencySettingInput.value || "").trim() || DEFAULT_PREFS.currency;
+      prefs = {
+        ...prefs,
+        appName: nextName,
+        currency: nextCurr,
+        theme: draftThemeMode
+      };
+      savePrefs(prefs);
+      syncBrandingUI();
+      applyThemeMode(prefs.theme);
+      render();
+      showToast("added", `تم حفظ الإعدادات (${prefs.appName} • ${prefs.currency}).`, false);
+    });
+
+    resetSettingsBtn.addEventListener("click", () => {
+      prefs = {
+        ...prefs,
+        appName: DEFAULT_PREFS.appName,
+        currency: DEFAULT_PREFS.currency,
+        theme: DEFAULT_PREFS.theme
+      };
+      draftThemeMode = prefs.theme;
+      savePrefs(prefs);
+      appNameSettingInput.value = prefs.appName;
+      currencySettingInput.value = prefs.currency;
+      syncBrandingUI();
+      applyThemeMode(prefs.theme);
+      render();
+      showToast("added", "تمت استعادة الاسم والعملة والمظهر الافتراضي.", false);
+    });
+
+    function openConfirmDialog({ title, descHtml, actions }) {
+      confirmModalTitle.textContent = title;
+      confirmModalDesc.innerHTML = descHtml;
+      confirmModalActions.innerHTML = "";
+
+      actions.forEach((act) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = act.className;
+        btn.textContent = act.label;
+        btn.addEventListener("click", () => {
+          closeConfirmDialog();
+          if (act.onClick) act.onClick();
+        });
+        confirmModalActions.appendChild(btn);
+      });
+
+      confirmModal.classList.add("open");
+    }
+
+    function closeConfirmDialog() {
+      confirmModal.classList.remove("open");
+    }
+
+    closeConfirmModalBtn.addEventListener("click", closeConfirmDialog);
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) closeConfirmDialog();
+    });
+
+    function toMonthKey(dateInput) {
+      const d = dateInput ? new Date(dateInput) : new Date();
+      if (isNaN(d.getTime())) {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      }
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function toDayKey(dateInput) {
+      const d = dateInput ? new Date(dateInput) : new Date();
+      if (isNaN(d.getTime())) return "unknown";
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatDayGroupLabel(dayKey) {
+      if (dayKey === "unknown") return "تاريخ غير محدد";
+      const parts = dayKey.split("-");
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      if (isNaN(d.getTime())) return dayKey;
+
+      const todayKey = toDayKey(new Date());
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayKey = toDayKey(yesterday);
+
+      const formatted = d.toLocaleDateString("ar-EG", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      });
+
+      if (dayKey === todayKey) return `اليوم • ${formatted}`;
+      if (dayKey === yesterdayKey) return `أمس • ${formatted}`;
+      return formatted;
+    }
+
+    function formatMonthKeyLabel(monthKey, currentMonthKey) {
+      const parts = String(monthKey).split("-");
+      if (parts.length !== 2) return monthKey;
+      const year = parseInt(parts[0], 10);
+      const monthIdx = parseInt(parts[1], 10) - 1;
+      const d = new Date(year, monthIdx, 1);
+      if (isNaN(d.getTime())) return monthKey;
+      const name = d.toLocaleDateString("ar-EG", { month: "long", year: "numeric" });
+      return monthKey === currentMonthKey ? `${name} (الحالي)` : name;
+    }
+
+    let selectedBudgetMonthKey = toMonthKey(new Date());
+
+    function loadBudgetsByMonth() {
+      try {
+        const raw = localStorage.getItem(BUDGETS_BY_MONTH_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            return parsed;
+          }
+        }
+        const legacy = parseFloat(localStorage.getItem(LEGACY_BUDGET_KEY));
+        if (!isNaN(legacy) && legacy > 0) {
+          const initialMap = { [toMonthKey(new Date())]: legacy };
+          localStorage.setItem(BUDGETS_BY_MONTH_KEY, JSON.stringify(initialMap));
+          return initialMap;
+        }
+        return {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveBudgetsByMonth(map) {
+      try {
+        localStorage.setItem(BUDGETS_BY_MONTH_KEY, JSON.stringify(map));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function getBudgetForMonth(monthKey) {
+      const map = loadBudgetsByMonth();
+      const val = parseFloat(map[monthKey]);
+      return !isNaN(val) && val > 0 ? val : 0;
+    }
+
+    function setBudgetForMonth(monthKey, amount) {
+      const map = loadBudgetsByMonth();
+      if (amount > 0) {
+        map[monthKey] = amount;
+      } else {
+        delete map[monthKey];
+      }
+      return saveBudgetsByMonth(map);
+    }
+
+    function getAllKnownMonths(allExpenses) {
+      const currentKey = toMonthKey(new Date());
+      const budgetsMap = loadBudgetsByMonth();
+      const monthSet = new Set([
+        currentKey,
+        selectedBudgetMonthKey,
+        ...Object.keys(budgetsMap),
+        ...allExpenses.map((item) => toMonthKey(item.date))
+      ]);
+      return Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+    }
+
+    function refreshMonthSelectors(allExpenses) {
+      const currentKey = toMonthKey(new Date());
+      const sortedMonths = getAllKnownMonths(allExpenses);
+      if (!sortedMonths.includes(selectedBudgetMonthKey)) {
+        selectedBudgetMonthKey = currentKey;
+      }
+
+      const monthOptionsHtml = sortedMonths
+        .map(
+          (mk) =>
+            `<option value="${escapeAttr(mk)}">${escapeHTML(formatMonthKeyLabel(mk, currentKey))}</option>`
+        )
+        .join("");
+
+      budgetMonthSelect.innerHTML =
+        monthOptionsHtml + `<option value="${PICK_CUSTOM_MONTH}">+ شهر آخر (سابق / قادم)...</option>`;
+      budgetMonthSelect.value = selectedBudgetMonthKey;
+
+      const prevFilterMonth = filterMonthSelect.value || "ALL";
+      filterMonthSelect.innerHTML = `<option value="ALL">كل الأشهر</option>` + monthOptionsHtml;
+      if (Array.from(filterMonthSelect.options).some((o) => o.value === prevFilterMonth)) {
+        filterMonthSelect.value = prevFilterMonth;
+      }
+
+      const prevExportMonth = exportSingleMonthSelect.value || selectedBudgetMonthKey || currentKey;
+      exportSingleMonthSelect.innerHTML = monthOptionsHtml;
+      if (Array.from(exportSingleMonthSelect.options).some((o) => o.value === prevExportMonth)) {
+        exportSingleMonthSelect.value = prevExportMonth;
+      } else {
+        exportSingleMonthSelect.value = selectedBudgetMonthKey;
+      }
+    }
+
+    budgetMonthSelect.addEventListener("change", () => {
+      if (budgetMonthSelect.value === PICK_CUSTOM_MONTH) {
+        customMonthPickerInput.value = selectedBudgetMonthKey || toMonthKey(new Date());
+        customMonthPickerRow.classList.add("active");
+        setTimeout(() => customMonthPickerInput.focus(), 20);
+        return;
+      }
+      customMonthPickerRow.classList.remove("active");
+      selectedBudgetMonthKey = budgetMonthSelect.value || toMonthKey(new Date());
+      setBudgetEditorOpen(false);
+      renderBudgetTracker(loadExpenses());
+    });
+
+    cancelCustomMonthBtn.addEventListener("click", () => {
+      customMonthPickerRow.classList.remove("active");
+      budgetMonthSelect.value = selectedBudgetMonthKey;
+    });
+
+    function applyPickedCustomMonth() {
+      const picked = (customMonthPickerInput.value || "").trim();
+      if (!/^\d{4}-\d{2}$/.test(picked)) {
+        alert("اختر شهراً صحيحاً.");
+        return;
+      }
+      selectedBudgetMonthKey = picked;
+      customMonthPickerRow.classList.remove("active");
+      renderBudgetTracker(loadExpenses());
+      setBudgetEditorOpen(true);
+    }
+
+    applyCustomMonthBtn.addEventListener("click", applyPickedCustomMonth);
+    customMonthPickerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyPickedCustomMonth();
+      }
+    });
+
+    function openNewPurchaseModal() {
+      if (closeNewModalTimer) {
+        clearTimeout(closeNewModalTimer);
+        closeNewModalTimer = null;
+      }
+      syncPaymentSelects();
+      modalFormFeedback.textContent = "";
+      modalFormFeedback.classList.remove("show");
+      newPurchaseModal.classList.add("open");
+      setTimeout(() => {
+        autoResizeTextarea(noteTextarea);
+        amountInput.focus();
+      }, 40);
+    }
+
+    function closeNewPurchaseModal() {
+      if (closeNewModalTimer) {
+        clearTimeout(closeNewModalTimer);
+        closeNewModalTimer = null;
+      }
+      newPurchaseModal.classList.remove("open");
+    }
+
+    openNewPurchaseBtn.addEventListener("click", openNewPurchaseModal);
+    closeNewModalBtn.addEventListener("click", closeNewPurchaseModal);
+    newPurchaseModal.addEventListener("click", (e) => {
+      if (e.target === newPurchaseModal) closeNewPurchaseModal();
+    });
+
+    function showToast(type, message, showScrollBtn = false) {
+      if (activeTab !== "home") {
+        switchTab("home");
+      }
+      actionToastBanner.classList.remove("added", "deleted", "show");
+      actionToastBanner.classList.add(type, "show");
+      actionToastText.textContent = message;
+      scrollToListBtn.style.display = showScrollBtn ? "inline-block" : "none";
+
+      if (toastBannerTimer) clearTimeout(toastBannerTimer);
+      toastBannerTimer = setTimeout(() => {
+        actionToastBanner.classList.remove("show");
+      }, 3000);
+    }
+
+    function showAddedConfirmation(place, amount) {
+      showToast("added", `تمت إضافة "${place}" (${Number(amount).toFixed(2)} ${prefs.currency}).`, true);
+    }
+
+    function showDeletedConfirmation(label) {
+      showToast("deleted", `تم حذف ${label}.`, false);
+    }
+
+    function setBudgetEditorOpen(open) {
+      if (open) {
+        const current = getBudgetForMonth(selectedBudgetMonthKey);
+        monthlyBudgetInput.value = current > 0 ? String(current) : "";
+        budgetInputRow.classList.add("active");
+        setTimeout(() => monthlyBudgetInput.focus(), 20);
+      } else {
+        budgetInputRow.classList.remove("active");
+      }
+    }
+
+    editBudgetBtn.addEventListener("click", () => {
+      const isOpen = budgetInputRow.classList.contains("active");
+      setBudgetEditorOpen(!isOpen);
+    });
+
+    function computeMonthMetrics(monthKey, allExpenses) {
+      const budget = getBudgetForMonth(monthKey);
+      const spent = allExpenses
+        .filter((item) => toMonthKey(item.date) === monthKey)
+        .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      if (!budget || budget <= 0) {
+        return {
+          budget: 0,
+          spent,
+          remaining: null,
+          exceeded: false,
+          statusLabel: "غير محددة"
+        };
+      }
+
+      const remaining = budget - spent;
+      const exceeded = spent > budget;
+      return {
+        budget,
+        spent,
+        remaining,
+        exceeded,
+        statusLabel: exceeded ? "تجاوز الميزانية" : "ضمن الميزانية"
+      };
+    }
+
+    function renderBudgetTracker(allExpenses) {
+      refreshMonthSelectors(allExpenses);
+      const currentKey = toMonthKey(new Date());
+      const monthKey = selectedBudgetMonthKey || currentKey;
+      const monthTitle = formatMonthKeyLabel(monthKey, currentKey);
+      const curr = prefs.currency;
+
+      const metrics = computeMonthMetrics(monthKey, allExpenses);
+      const budget = metrics.budget;
+      const monthSpent = metrics.spent;
+
+      if (!budget || budget <= 0) {
+        budgetTrackerContentEl.innerHTML = `
+          <div class="budget-unset-note">
+            اضغط على أيقونة التعديل لتحديد ميزانية <strong>${escapeHTML(monthTitle)}</strong> بـ <strong>${escapeHTML(curr)}</strong>.
+            <div class="budget-unset-sub">مصروف هذا الشهر: ${monthSpent.toFixed(2)} ${escapeHTML(curr)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const remaining = metrics.remaining;
+      const ratioPct = (monthSpent / budget) * 100;
+      const barWidth = Math.min(100, Math.max(0, ratioPct));
+
+      let stateClass = "ok";
+      let fillClass = "";
+      let remainingDisplay = `${remaining.toFixed(2)} ${curr}`;
+      let statusText = `متبقي ${remaining.toFixed(2)} ${curr}`;
+
+      if (metrics.exceeded) {
+        stateClass = "over";
+        fillClass = "over";
+        const overAmt = Math.abs(remaining).toFixed(2);
+        remainingDisplay = `-${overAmt} ${curr}`;
+        statusText = `تجاوزت الميزانية (-${overAmt} ${curr})`;
+      } else if (ratioPct >= 80) {
+        stateClass = "warn";
+        fillClass = "warn";
+      }
+
+      budgetTrackerContentEl.innerHTML = `
+        <div class="budget-stats">
+          <div class="budget-stat-box">
+            <div class="budget-stat-label">ميزانية الشهر</div>
+            <div class="budget-stat-val">${budget.toFixed(2)} ${escapeHTML(curr)}</div>
+          </div>
+          <div class="budget-stat-box">
+            <div class="budget-stat-label">مصروف الشهر</div>
+            <div class="budget-stat-val">${monthSpent.toFixed(2)} ${escapeHTML(curr)}</div>
+          </div>
+          <div class="budget-stat-box">
+            <div class="budget-stat-label">${metrics.exceeded ? "المتبقي (تجاوز)" : "المتبقي"}</div>
+            <div class="budget-stat-val remaining-${stateClass}">${escapeHTML(remainingDisplay)}</div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="نسبة استهلاك الميزانية الشهرية">
+          <div class="progress-fill ${fillClass}" style="width: ${barWidth.toFixed(1)}%;"></div>
+        </div>
+
+        <div class="progress-meta">
+          <span>${escapeHTML(statusText)}</span>
+          <span>${ratioPct.toFixed(0)}%</span>
+        </div>
+      `;
+    }
+
+    saveBudgetBtn.addEventListener("click", () => {
+      const val = parseFloat(monthlyBudgetInput.value);
+      if (isNaN(val) || val < 0) {
+        alert("أدخل رقماً صحيحاً للميزانية الشهرية.");
+        return;
+      }
+      if (setBudgetForMonth(selectedBudgetMonthKey, val)) {
+        setBudgetEditorOpen(false);
+        renderBudgetTracker(loadExpenses());
+        showToast("added", "تم تحديث الميزانية الشهرية.", false);
+      }
+    });
+
+    monthlyBudgetInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        saveBudgetBtn.click();
+      }
+    });
+
+    function autoResizeTextarea(el) {
+      el.style.height = "auto";
+      el.style.height = Math.max(el.scrollHeight, el.dataset.minHeight || 44) + "px";
+    }
+
+    [noteTextarea, editNoteTextarea].forEach((ta) => {
+      ta.dataset.minHeight = ta.id === "editNote" ? 64 : 44;
+      ta.addEventListener("input", () => autoResizeTextarea(ta));
+    });
+
+    function loadExpenses() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveExpenses(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        return true;
+      } catch {
+        alert("مساحة التخزين المحلية ممتلئة! يُنصح بتصدير نسخة احتياطية أو حذف بعض صور الوصول.");
+        return false;
+      }
+    }
+
+    function loadCategories() {
+      try {
+        const raw = localStorage.getItem(CATEGORIES_KEY);
+        const parsed = raw ? JSON.parse(raw) : DEFAULT_CATEGORIES;
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_CATEGORIES;
+      } catch {
+        return DEFAULT_CATEGORIES;
+      }
+    }
+
+    function saveCategories(cats) {
+      localStorage.setItem(CATEGORIES_KEY, JSON.stringify(cats));
+    }
+
+    function renderCategories(selectedValue) {
+      const cats = loadCategories();
+      categorySelect.innerHTML =
+        cats.map((c) => `<option value="${escapeAttr(c)}">${escapeHTML(c)}</option>`).join("") +
+        `<option value="${CAT_SAVE_PERMANENT}">+ إضافة فئة (وحفظها دائماً)</option>` +
+        `<option value="${CAT_ONE_TIME}">+ إضافة فئة (لهذه العملية فقط)</option>`;
+
+      if (selectedValue && cats.includes(selectedValue)) {
+        categorySelect.value = selectedValue;
+      } else if (cats.includes("تسوق")) {
+        categorySelect.value = "تسوق";
+      }
+      toggleCustomCategoryInput();
+      refreshCategoryFilterOptions();
+    }
+
+    function refreshCategoryFilterOptions() {
+      const currentFilter = filterCategorySelect.value || "ALL";
+      const allCats = new Set([...loadCategories(), ...loadExpenses().map((e) => e.category).filter(Boolean)]);
+      filterCategorySelect.innerHTML =
+        `<option value="ALL">كل الفئات</option>` +
+        Array.from(allCats)
+          .map((c) => `<option value="${escapeAttr(c)}">${escapeHTML(c)}</option>`)
+          .join("");
+      if (Array.from(filterCategorySelect.options).some((o) => o.value === currentFilter)) {
+        filterCategorySelect.value = currentFilter;
+      }
+    }
+
+    function toggleCustomCategoryInput() {
+      const val = categorySelect.value;
+      if (val === CAT_SAVE_PERMANENT) {
+        customCategoryBox.classList.add("active");
+        customCategoryInput.required = true;
+        customCategoryHint.textContent = "ستُحفظ هذه الفئة في قائمة الفئات لاستخدامها لاحقاً.";
+      } else if (val === CAT_ONE_TIME) {
+        customCategoryBox.classList.add("active");
+        customCategoryInput.required = true;
+        customCategoryHint.textContent = "ستُستخدم في هذه العملية فقط ولن تُضاف إلى قائمة الفئات.";
+      } else {
+        customCategoryBox.classList.remove("active");
+        customCategoryInput.required = false;
+        customCategoryInput.value = "";
+        customCategoryHint.textContent = "";
+      }
+    }
+
+    categorySelect.addEventListener("change", toggleCustomCategoryInput);
+
+    function compressReceiptImage(file, maxDimension = 900, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("ملف صورة غير صالح"));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width >= height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const approxBytes = Math.round((dataUrl.length * 3) / 4);
+            const kb = Math.max(1, Math.round(approxBytes / 1024));
+            resolve({ dataUrl, kb, width, height });
+          };
+          img.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function syncNewReceiptUI() {
+      if (pendingNewReceipt && pendingNewReceipt.dataUrl) {
+        newReceiptThumb.src = pendingNewReceipt.dataUrl;
+        newReceiptMeta.textContent = `تم ضغط الوصل (${pendingNewReceipt.kb} KB). اضغط على الصورة لتكبيرها.`;
+        newReceiptPreviewWrap.classList.add("active");
+        removeNewReceiptBtn.style.display = "inline-block";
+      } else {
+        newReceiptThumb.src = "";
+        newReceiptMeta.textContent = "";
+        newReceiptPreviewWrap.classList.remove("active");
+        removeNewReceiptBtn.style.display = "none";
+      }
+    }
+
+    async function handleNewReceiptFile(file, sourceLabel) {
+      if (!file) return;
+      chooseGalleryBtn.disabled = true;
+      takePhotoBtn.disabled = true;
+      const prevBtnText = sourceLabel === "camera" ? takePhotoBtn.textContent : chooseGalleryBtn.textContent;
+      if (sourceLabel === "camera") takePhotoBtn.textContent = "جاري الضغط...";
+      else chooseGalleryBtn.textContent = "جاري الضغط...";
+
+      try {
+        pendingNewReceipt = await compressReceiptImage(file);
+        syncNewReceiptUI();
+      } catch {
+        alert("تعذر معالجة صورة الوصل، جرّب صورة أخرى.");
+      } finally {
+        if (sourceLabel === "camera") takePhotoBtn.textContent = prevBtnText;
+        else chooseGalleryBtn.textContent = prevBtnText;
+        chooseGalleryBtn.disabled = false;
+        takePhotoBtn.disabled = false;
+      }
+    }
+
+    chooseGalleryBtn.addEventListener("click", () => {
+      receiptGalleryInput.value = "";
+      receiptGalleryInput.click();
+    });
+
+    receiptGalleryInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleNewReceiptFile(file, "gallery");
+    });
+
+    takePhotoBtn.addEventListener("click", () => {
+      receiptCameraInput.value = "";
+      receiptCameraInput.click();
+    });
+
+    receiptCameraInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleNewReceiptFile(file, "camera");
+    });
+
+    removeNewReceiptBtn.addEventListener("click", () => {
+      pendingNewReceipt = null;
+      receiptGalleryInput.value = "";
+      receiptCameraInput.value = "";
+      syncNewReceiptUI();
+    });
+
+    newReceiptThumb.addEventListener("click", () => {
+      if (pendingNewReceipt && pendingNewReceipt.dataUrl) {
+        openLightbox(pendingNewReceipt.dataUrl);
+      }
+    });
+
+    function syncEditReceiptUI() {
+      if (editingReceipt && editingReceipt.dataUrl) {
+        editReceiptThumb.src = editingReceipt.dataUrl;
+        editReceiptMeta.textContent = editingReceipt.kb
+          ? `وصل محفوظ (${editingReceipt.kb} KB). اضغط للصورة للتكبير.`
+          : "وصل محفوظ. اضغط على الصورة للتكبير.";
+        editReceiptPreviewWrap.classList.add("active");
+        editRemoveReceiptBtn.style.display = "inline-block";
+      } else {
+        editReceiptThumb.src = "";
+        editReceiptMeta.textContent = "";
+        editReceiptPreviewWrap.classList.remove("active");
+        editRemoveReceiptBtn.style.display = "none";
+      }
+    }
+
+    async function handleEditReceiptFile(file) {
+      if (!file) return;
+      editGalleryReceiptBtn.disabled = true;
+      editCameraReceiptBtn.disabled = true;
+      try {
+        editingReceipt = await compressReceiptImage(file);
+        syncEditReceiptUI();
+      } catch {
+        alert("تعذر معالجة صورة الوصل.");
+      } finally {
+        editGalleryReceiptBtn.disabled = false;
+        editCameraReceiptBtn.disabled = false;
+      }
+    }
+
+    editGalleryReceiptBtn.addEventListener("click", () => {
+      editGalleryInput.value = "";
+      editGalleryInput.click();
+    });
+
+    editGalleryInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleEditReceiptFile(file);
+    });
+
+    editCameraReceiptBtn.addEventListener("click", () => {
+      editReceiptInput.value = "";
+      editReceiptInput.click();
+    });
+
+    editReceiptInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleEditReceiptFile(file);
+    });
+
+    editRemoveReceiptBtn.addEventListener("click", () => {
+      editingReceipt = null;
+      editGalleryInput.value = "";
+      editReceiptInput.value = "";
+      syncEditReceiptUI();
+    });
+
+    editReceiptThumb.addEventListener("click", () => {
+      if (editingReceipt && editingReceipt.dataUrl) {
+        openLightbox(editingReceipt.dataUrl);
+      }
+    });
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxModal.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    function formatDateOnly(isoString) {
+      const d = new Date(isoString || Date.now());
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("ar-EG", {
+        day: "numeric",
+        month: "long"
+      });
+    }
+
+    function formatTimeOnly(isoString) {
+      const d = new Date(isoString || Date.now());
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleTimeString("ar-EG", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatFullDate(isoString) {
+      const d = new Date(isoString || Date.now());
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString("ar-EG", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function getFilteredExpenses(allExpenses) {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const cat = filterCategorySelect.value;
+      const pay = filterPaymentSelect.value;
+      const mFilter = filterMonthSelect.value;
+
+      return allExpenses.filter((item) => {
+        if (mFilter && mFilter !== "ALL" && toMonthKey(item.date) !== mFilter) return false;
+        if (cat !== "ALL" && item.category !== cat) return false;
+        if (pay !== "ALL" && normalizePaymentMethodName(item.paymentMethod) !== pay) return false;
+        if (q) {
+          const hay = `${item.place || ""} ${item.note || ""} ${item.category || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderPurchaseCard(item, isLatest = false) {
+      const hasReceipt = item.receipt && item.receipt.dataUrl;
+      const curr = prefs.currency;
+      const payName = normalizePaymentMethodName(item.paymentMethod);
+      return `
+        <div class="purchase-item ${isLatest ? "is-latest" : ""}" onclick="openDetailModal('${escapeAttr(item.id)}')">
+          <div class="purchase-main">
+            <div class="purchase-place">${escapeHTML(item.place || "مكان غير محدد")}</div>
+            <div class="purchase-cat-pay">
+              <span class="cat-pill">${escapeHTML(item.category || "تسوق")}</span>
+              <span class="pay-inline-tag">${escapeHTML(payName)}</span>
+            </div>
+            <div class="purchase-datetime-row">
+              <span class="time-dot" aria-hidden="true"></span>
+              <span>${escapeHTML(formatDateOnly(item.date))}،</span>
+              <span>${escapeHTML(formatTimeOnly(item.date))}</span>
+              ${hasReceipt ? '<span class="receipt-tag">وصل مرفق</span>' : ""}
+            </div>
+            ${
+              item.note
+                ? `<div class="purchase-note-snippet">ملاحظة: ${escapeHTML(item.note)}</div>`
+                : ""
+            }
+          </div>
+          <div class="purchase-right">
+            <div class="purchase-amount">
+              ${Number(item.amount).toFixed(2)} <span>${escapeHTML(curr)}</span>
+            </div>
+            <div class="item-actions" onclick="event.stopPropagation()">
+              <button class="btn-edit" onclick="openDetailModal('${escapeAttr(item.id)}')">تعديل</button>
+              <button class="btn-delete" onclick="deleteExpense('${escapeAttr(item.id)}')">حذف</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWeeklyDigest(allExpenses, latestId) {
+      const curr = prefs.currency;
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const sevenDaysAgoMs = startOfToday - 6 * 24 * 60 * 60 * 1000;
+
+      const weekItems = allExpenses.filter((item) => {
+        const ts = new Date(item.date).getTime();
+        return !isNaN(ts) && ts >= sevenDaysAgoMs;
+      });
+
+      const weekTotal = weekItems.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      if (weekItems.length === 0) {
+        weeklyDigestContent.innerHTML = `
+          <div class="empty">لا توجد مشتريات خلال آخر 7 أيام حتى الآن.</div>
+        `;
+        return;
+      }
+
+      weeklyDigestContent.innerHTML = `
+        <div class="budget-stats" style="grid-template-columns: 1fr 1fr; margin-bottom: 10px;">
+          <div class="budget-stat-box">
+            <div class="budget-stat-label">مصروف آخر 7 أيام</div>
+            <div class="budget-stat-val">${weekTotal.toFixed(2)} ${escapeHTML(curr)}</div>
+          </div>
+          <div class="budget-stat-box">
+            <div class="budget-stat-label">عدد عمليات الأسبوع</div>
+            <div class="budget-stat-val">${weekItems.length} ${weekItems.length === 1 ? "عملية" : "عمليات"}</div>
+          </div>
+        </div>
+        <div class="weekly-scroll-area">
+          <div class="purchase-list">
+            ${weekItems.map((it) => renderPurchaseCard(it, it.id === latestId)).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function syncFilterControlsUI() {
+      const hasSearch = Boolean(searchInput.value && searchInput.value.trim());
+      clearSearchBtn.classList.toggle("visible", hasSearch);
+
+      const anyActive =
+        hasSearch ||
+        filterMonthSelect.value !== "ALL" ||
+        filterCategorySelect.value !== "ALL" ||
+        filterPaymentSelect.value !== "ALL";
+      resetFiltersBtn.classList.toggle("visible", anyActive);
+    }
+
+    resetFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      filterMonthSelect.value = "ALL";
+      filterCategorySelect.value = "ALL";
+      filterPaymentSelect.value = "ALL";
+      render();
+    });
+
+    function render() {
+      syncFilterControlsUI();
+      const allExpenses = loadExpenses();
+      const curr = prefs.currency;
+      const latestId = allExpenses.length > 0 ? allExpenses[0].id : null;
+
+      refreshCategoryFilterOptions();
+      renderBudgetTracker(allExpenses);
+      renderWeeklyDigest(allExpenses, latestId);
+
+      const total = allExpenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      totalAmountEl.textContent = total.toFixed(2);
+      itemsCountBadge.textContent = `${allExpenses.length} ${allExpenses.length === 1 ? "عملية" : "عمليات"}`;
+
+      const byPay = {};
+      allExpenses.forEach((item) => {
+        const m = normalizePaymentMethodName(item.paymentMethod);
+        byPay[m] = (byPay[m] || 0) + Number(item.amount || 0);
+      });
+      const payEntries = Object.entries(byPay).filter(([, val]) => val > 0);
+      paymentSummaryEl.innerHTML = payEntries
+        .map(([m, val]) => `<span class="pay-chip">${escapeHTML(m)}: ${val.toFixed(0)} ${escapeHTML(curr)}</span>`)
+        .join("");
+
+      const filtered = getFilteredExpenses(allExpenses);
+      const filteredSum = filtered.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      if (
+        filterMonthSelect.value !== "ALL" ||
+        searchInput.value.trim() ||
+        filterCategorySelect.value !== "ALL" ||
+        filterPaymentSelect.value !== "ALL"
+      ) {
+        filteredMonthSummary.textContent = `مجموع المعروض: ${filteredSum.toFixed(2)} ${curr} (${filtered.length} عملية)`;
+      } else {
+        filteredMonthSummary.textContent = "";
+      }
+
+      if (allExpenses.length === 0) {
+        expenseListEl.innerHTML = '<div class="empty">لا توجد مشتريات مسجلة بعد.</div>';
+        clearContainerEl.style.display = "none";
+        return;
+      }
+
+      clearContainerEl.style.display = "block";
+
+      if (filtered.length === 0) {
+        expenseListEl.innerHTML = '<div class="empty">لا توجد نتائج مطابقة للبحث أو التصفية.</div>';
+        return;
+      }
+
+      const dayOrder = [];
+      const dayBuckets = new Map();
+
+      filtered.forEach((item) => {
+        const dk = toDayKey(item.date);
+        if (!dayBuckets.has(dk)) {
+          dayBuckets.set(dk, { items: [], sum: 0 });
+          dayOrder.push(dk);
+        }
+        const bucket = dayBuckets.get(dk);
+        bucket.items.push(item);
+        bucket.sum += Number(item.amount || 0);
+      });
+
+      expenseListEl.innerHTML = dayOrder
+        .map((dk) => {
+          const bucket = dayBuckets.get(dk);
+          return `
+            <div class="day-group">
+              <div class="day-header">
+                <span>${escapeHTML(formatDayGroupLabel(dk))}</span>
+                <span class="day-total">${bucket.sum.toFixed(2)} ${escapeHTML(curr)}</span>
+              </div>
+              <div class="purchase-list">
+                ${bucket.items.map((it) => renderPurchaseCard(it, it.id === latestId)).join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    searchInput.addEventListener("input", render);
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      render();
+      searchInput.focus();
+    });
+    filterCategorySelect.addEventListener("change", render);
+    filterPaymentSelect.addEventListener("change", render);
+    filterMonthSelect.addEventListener("change", render);
+
+    window.openDetailModal = function (id) {
+      const item = loadExpenses().find((x) => x.id === id);
+      if (!item) return;
+
+      syncPaymentSelects();
+      editIdInput.value = item.id;
+      editAmountInput.value = Number(item.amount);
+      editCategoryInput.value = item.category || "";
+      editPlaceInput.value = item.place || "";
+      editPaymentMethodSelect.value = normalizePaymentMethodName(item.paymentMethod);
+      editNoteTextarea.value = item.note || "";
+      modalDateText.textContent = "تاريخ العملية: " + formatFullDate(item.date);
+
+      editingReceipt = item.receipt && item.receipt.dataUrl ? { ...item.receipt } : null;
+      syncEditReceiptUI();
+
+      detailModal.classList.add("open");
+      setTimeout(() => autoResizeTextarea(editNoteTextarea), 10);
+    };
+
+    function closeDetailModal() {
+      detailModal.classList.remove("open");
+      editingReceipt = null;
+    }
+
+    closeModalBtn.addEventListener("click", closeDetailModal);
+    cancelEditBtn.addEventListener("click", closeDetailModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+
+    function performDeleteExpense(id, fromModal = false) {
+      const target = loadExpenses().find((item) => item.id === id);
+      const label = target ? `"${target.place}" (${Number(target.amount).toFixed(2)} ${prefs.currency})` : "هذه العملية";
+      if (!confirm(`هل أنت متأكد من حذف ${label}؟`)) return;
+
+      const updated = loadExpenses().filter((item) => item.id !== id);
+      saveExpenses(updated);
+      if (fromModal) closeDetailModal();
+      render();
+      showDeletedConfirmation(label);
+    }
+
+    deleteFromModalBtn.addEventListener("click", () => {
+      const id = editIdInput.value;
+      if (!id) return;
+      performDeleteExpense(id, true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (lightboxModal.classList.contains("open")) closeLightbox();
+        else if (confirmModal.classList.contains("open")) closeConfirmDialog();
+        else if (detailModal.classList.contains("open")) closeDetailModal();
+        else if (newPurchaseModal.classList.contains("open")) closeNewPurchaseModal();
+      }
+    });
+
+    editForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = editIdInput.value;
+      const amount = parseFloat(editAmountInput.value);
+      const place = editPlaceInput.value.trim();
+      const category = editCategoryInput.value.trim();
+      if (!id || isNaN(amount) || amount <= 0 || !place || !category) return;
+
+      const updated = loadExpenses().map((item) => {
+        if (item.id !== id) return item;
+        return {
+          ...item,
+          amount,
+          category,
+          place,
+          paymentMethod: editPaymentMethodSelect.value,
+          note: editNoteTextarea.value.trim(),
+          receipt: editingReceipt && editingReceipt.dataUrl ? editingReceipt : null
+        };
+      });
+
+      if (!saveExpenses(updated)) return;
+      closeDetailModal();
+      render();
+      showToast("added", `تم تحديث "${place}".`, true);
+    });
+
+    window.deleteExpense = function (id) {
+      performDeleteExpense(id, false);
+    };
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const amount = parseFloat(amountInput.value);
+      const place = placeInput.value.trim();
+      if (isNaN(amount) || amount <= 0 || !place) return;
+
+      let chosenCategory = categorySelect.value;
+      let shouldResetSelect = false;
+
+      if (chosenCategory === CAT_SAVE_PERMANENT) {
+        const newCat = customCategoryInput.value.trim();
+        if (!newCat) {
+          customCategoryInput.focus();
+          return;
+        }
+        const existingCats = loadCategories();
+        if (!existingCats.includes(newCat)) {
+          existingCats.push(newCat);
+          saveCategories(existingCats);
+        }
+        chosenCategory = newCat;
+        renderCategories(chosenCategory);
+      } else if (chosenCategory === CAT_ONE_TIME) {
+        const newCat = customCategoryInput.value.trim();
+        if (!newCat) {
+          customCategoryInput.focus();
+          return;
+        }
+        chosenCategory = newCat;
+        shouldResetSelect = true;
+      }
+
+      const newPurchase = {
+        id: Date.now().toString(),
+        amount,
+        category: chosenCategory,
+        place,
+        note: noteTextarea.value.trim(),
+        paymentMethod: paymentMethodSelect.value,
+        receipt: pendingNewReceipt && pendingNewReceipt.dataUrl ? pendingNewReceipt : null,
+        date: new Date().toISOString()
+      };
+
+      const updated = [newPurchase, ...loadExpenses()];
+      if (!saveExpenses(updated)) return;
+
+      amountInput.value = "";
+      placeInput.value = "";
+      noteTextarea.value = "";
+      customCategoryInput.value = "";
+      pendingNewReceipt = null;
+      receiptGalleryInput.value = "";
+      receiptCameraInput.value = "";
+      syncNewReceiptUI();
+      autoResizeTextarea(noteTextarea);
+
+      if (shouldResetSelect) {
+        renderCategories();
+      }
+
+      render();
+      showAddedConfirmation(place, amount);
+
+      modalFormFeedback.textContent = "تمت الإضافة بنجاح في سجل المشتريات ✓";
+      modalFormFeedback.classList.add("show");
+
+      closeNewModalTimer = setTimeout(() => {
+        closeNewPurchaseModal();
+      }, 650);
+    });
+
+    clearAllBtn.addEventListener("click", function () {
+      const count = loadExpenses().length;
+      openConfirmDialog({
+        title: "تأكيد مسح جميع المشتريات",
+        descHtml: `سيتم حذف <strong>${count}</strong> عملية شراء نهائياً من جهازك ولن يمكن التراجع عن ذلك. يُفضّل تصدير نسخة احتياطية أولاً.`,
+        actions: [
+          {
+            label: "نعم، احذف الكل",
+            className: "btn-delete-modal",
+            onClick: () => {
+              saveExpenses([]);
+              render();
+              showDeletedConfirmation("جميع المشتريات");
+            }
+          },
+          {
+            label: "إلغاء",
+            className: "btn-cancel-edit"
+          }
+        ]
+      });
+    });
+
+    exportJsonBtn.addEventListener("click", function () {
+      const payload = {
+        app: "masroufi_app",
+        exportedAt: new Date().toISOString(),
+        prefs,
+        budgetsByMonthILS: loadBudgetsByMonth(),
+        categories: loadCategories(),
+        expenses: loadExpenses()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      downloadBlob(blob, `masroufi-backup-${todayStamp()}.json`);
+      setStatus("تم تصدير نسخة JSON بنجاح.");
+      showToast("added", "تم تصدير نسخة JSON بنجاح.", false);
+    });
+
+    importJsonBtn.addEventListener("click", function () {
+      importFileInput.value = "";
+      importFileInput.click();
+    });
+
+    function commitImportedJson(parsed, importedExpenses, mode) {
+      const currentExpenses = loadExpenses();
+      let finalExpenses = importedExpenses;
+
+      if (mode === "merge") {
+        const map = new Map();
+        [...importedExpenses, ...currentExpenses].forEach((item, idx) => {
+          const key = item.id || `imp_${idx}_${Date.now()}`;
+          map.set(key, { ...item, id: key });
+        });
+        finalExpenses = Array.from(map.values());
+      }
+
+      if (!saveExpenses(finalExpenses)) return;
+
+      if (parsed && parsed.budgetsByMonthILS && typeof parsed.budgetsByMonthILS === "object") {
+        const mergedBudgets =
+          mode === "merge"
+            ? { ...loadBudgetsByMonth(), ...parsed.budgetsByMonthILS }
+            : { ...parsed.budgetsByMonthILS };
+        saveBudgetsByMonth(mergedBudgets);
+      } else if (parsed && typeof parsed.monthlyBudgetILS === "number" && parsed.monthlyBudgetILS > 0) {
+        setBudgetForMonth(toMonthKey(new Date()), parsed.monthlyBudgetILS);
+      }
+
+      if (parsed && Array.isArray(parsed.categories)) {
+        const mergedCats =
+          mode === "merge"
+            ? Array.from(new Set([...loadCategories(), ...parsed.categories]))
+            : Array.from(new Set([...DEFAULT_CATEGORIES, ...parsed.categories]));
+        saveCategories(mergedCats);
+        renderCategories();
+      }
+
+      if (parsed && parsed.prefs && typeof parsed.prefs === "object") {
+        const nextPayLabels = { ...DEFAULT_PREFS.paymentLabels };
+        if (parsed.prefs.paymentLabels && typeof parsed.prefs.paymentLabels === "object") {
+          DEFAULT_PAYMENT_METHODS.forEach((m) => {
+            const v = String(parsed.prefs.paymentLabels[m.id] ?? "").trim();
+            if (v) nextPayLabels[m.id] = v;
+          });
+        }
+        prefs = {
+          appName: (parsed.prefs.appName || prefs.appName).trim() || prefs.appName,
+          currency: (parsed.prefs.currency || prefs.currency).trim() || prefs.currency,
+          theme: ["system", "light", "dark"].includes(parsed.prefs.theme) ? parsed.prefs.theme : prefs.theme,
+          paymentLabels: nextPayLabels
+        };
+        draftThemeMode = prefs.theme;
+        savePrefs(prefs);
+        syncBrandingUI();
+        syncPaymentSelects();
+        applyThemeMode(prefs.theme);
+      }
+
+      render();
+      const labelMode = mode === "merge" ? "ودمجها" : "واستبدال البيانات الحالية";
+      setStatus(`تم استيراد ${importedExpenses.length} عملية ${labelMode} بنجاح.`);
+      showToast("added", `تم استيراد ${importedExpenses.length} عملية ${labelMode}.`, false);
+    }
+
+    importFileInput.addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          const importedExpenses = Array.isArray(parsed)
+            ? parsed
+            : Array.isArray(parsed.expenses)
+            ? parsed.expenses
+            : null;
+
+          if (!importedExpenses) {
+            setStatus("صيغة ملف JSON غير صالحة.", true);
+            return;
+          }
+
+          const currentCount = loadExpenses().length;
+          if (currentCount > 0) {
+            openConfirmDialog({
+              title: "تأكيد استيراد نسخة JSON",
+              descHtml: `الملف يحتوي على <strong>${importedExpenses.length}</strong> عملية، ولديك حالياً <strong>${currentCount}</strong> عملية محفوظة. اختر طريقة الاستيراد بعناية:`,
+              actions: [
+                {
+                  label: "دمج مع الحالي",
+                  className: "btn-save-edit",
+                  onClick: () => commitImportedJson(parsed, importedExpenses, "merge")
+                },
+                {
+                  label: "استبدال الكل",
+                  className: "btn-delete-modal",
+                  onClick: () => commitImportedJson(parsed, importedExpenses, "replace")
+                },
+                {
+                  label: "إلغاء",
+                  className: "btn-cancel-edit"
+                }
+              ]
+            });
+          } else {
+            commitImportedJson(parsed, importedExpenses, "replace");
+          }
+        } catch {
+          setStatus("تعذر قراءة ملف JSON.", true);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    const toCsvLine = (row) =>
+      row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",");
+
+    function buildMonthCsvSection(monthKey, expenses, currentKey) {
+      const curr = prefs.currency;
+      const csvHeaders = [
+        "مكان الشراء",
+        `المبلغ (${curr})`,
+        "الفئة",
+        "طريقة الشراء",
+        "التاريخ والوقت",
+        "الملاحظات",
+        "هل يوجد وصل"
+      ];
+
+      const monthLabel = formatMonthKeyLabel(monthKey, currentKey);
+      const m = computeMonthMetrics(monthKey, expenses);
+      const monthItems = expenses.filter((item) => toMonthKey(item.date) === monthKey);
+
+      const budgetText = m.budget > 0 ? `${m.budget.toFixed(2)} ${curr}` : "غير محددة";
+      const spentText = `${m.spent.toFixed(2)} ${curr}`;
+      const remText =
+        m.remaining === null
+          ? "غير محدد"
+          : m.exceeded
+          ? `تجاوز (-${Math.abs(m.remaining).toFixed(2)} ${curr})`
+          : `متبقي (${m.remaining.toFixed(2)} ${curr})`;
+
+      const sectionLines = [
+        toCsvLine([
+          `شهر: ${monthLabel}`,
+          `ميزانية الشهر: ${budgetText}`,
+          `مصروف الشهر: ${spentText}`,
+          `المتبقي / التجاوز: ${remText}`,
+          `الحالة: ${m.statusLabel}`,
+          "",
+          ""
+        ]),
+        toCsvLine(csvHeaders)
+      ];
+
+      if (monthItems.length > 0) {
+        monthItems.forEach((item) => {
+          sectionLines.push(
+            toCsvLine([
+              item.place || "",
+              Number(item.amount || 0).toFixed(2),
+              item.category || "",
+              normalizePaymentMethodName(item.paymentMethod),
+              formatFullDate(item.date),
+              item.note || "",
+              item.receipt && item.receipt.dataUrl ? "نعم" : "لا"
+            ])
+          );
+        });
+      } else {
+        sectionLines.push(toCsvLine(["لا توجد عمليات شراء في هذا الشهر", "0.00", "", "", "", "", ""]));
+      }
+
+      sectionLines.push(toCsvLine(["إجمالي المشتريات", m.spent.toFixed(2), "", "", "", "", ""]));
+      return sectionLines;
+    }
+
+    exportCsvBtn.addEventListener("click", function () {
+      const expenses = loadExpenses();
+      const budgetsMap = loadBudgetsByMonth();
+      const currentKey = toMonthKey(new Date());
+
+      if (!expenses.length && !Object.keys(budgetsMap).length) {
+        setStatus("لا توجد بيانات أو مشتريات لتصديرها إلى CSV.", true);
+        return;
+      }
+
+      const grandTotal = expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const allMonths = getAllKnownMonths(expenses);
+
+      const lines = [];
+      allMonths.forEach((mk) => {
+        lines.push(...buildMonthCsvSection(mk, expenses, currentKey));
+        lines.push("");
+      });
+      lines.push(toCsvLine(["إجمالي المشتريات الكلي", grandTotal.toFixed(2), "", "", "", "", ""]));
+
+      const csvContent = "\uFEFF" + lines.join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      downloadBlob(blob, `masroufi-all-months-${todayStamp()}.csv`);
+      setStatus("تم تصدير ملف CSV لكل الأشهر بنجاح.");
+      showToast("added", "تم تصدير ملف CSV لكل الأشهر.", false);
+    });
+
+    exportSingleMonthCsvBtn.addEventListener("click", function () {
+      const targetMonth = exportSingleMonthSelect.value;
+      if (!targetMonth) {
+        setStatus("اختر شهراً لتصديره.", true);
+        return;
+      }
+
+      const expenses = loadExpenses();
+      const currentKey = toMonthKey(new Date());
+      const lines = buildMonthCsvSection(targetMonth, expenses, currentKey);
+
+      const csvContent = "\uFEFF" + lines.join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      downloadBlob(blob, `masroufi-${targetMonth}.csv`);
+      setStatus(`تم تصدير CSV لشهر ${formatMonthKeyLabel(targetMonth, currentKey)} بنجاح.`);
+      showToast("added", `تم تصدير CSV لشهر ${formatMonthKeyLabel(targetMonth, currentKey)}.`, false);
+    });
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function todayStamp() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function setStatus(msg, isError = false) {
+      backupStatusEl.textContent = msg;
+      backupStatusEl.style.color = isError ? "var(--danger)" : "var(--success)";
+    }
+
+    syncBrandingUI();
+    syncPaymentSelects();
+    applyThemeMode(prefs.theme);
+    renderCategories();
+    render();
+    autoResizeTextarea(noteTextarea);
+  </script>
+</body>
+</html>
