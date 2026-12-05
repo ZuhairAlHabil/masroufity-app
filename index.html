@@ -28,8 +28,6 @@
       --input-bg: #fafafa;
       --item-bg: rgba(248, 249, 252, 0.85);
       --item-border: rgba(28, 28, 30, 0.09);
-      --latest-bg: #eef6ff;
-      --latest-border: #007aff;
       --sticky-bg: rgba(255, 255, 255, 0.97);
       --note-bg: rgba(255, 255, 255, 0.88);
       --note-border: rgba(28, 28, 30, 0.08);
@@ -60,8 +58,6 @@
       --input-bg: #0f131b;
       --item-bg: #1e2432;
       --item-border: rgba(148, 163, 184, 0.24);
-      --latest-bg: rgba(56, 189, 248, 0.14);
-      --latest-border: #38bdf8;
       --sticky-bg: rgba(22, 26, 36, 0.97);
       --note-bg: #121620;
       --note-border: rgba(148, 163, 184, 0.2);
@@ -82,7 +78,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      padding: 18px 14px 78px;
+      padding: 18px 14px 96px;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -181,7 +177,6 @@
       border-radius: 999px;
     }
 
-    /* زر فتح واجهة عملية شراء جديدة */
     .btn-open-new {
       width: 100%;
       padding: 14px 16px;
@@ -207,7 +202,6 @@
       opacity: 0.9;
     }
 
-    /* بانر إشعار العمليات تحت زر إضافة عملية شراء جديدة */
     .toast-banner {
       display: none;
       align-items: center;
@@ -293,12 +287,11 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* قسم الميزانية الشهرية وشريط التقدم */
     .budget-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
@@ -310,10 +303,10 @@
       flex-shrink: 0;
     }
 
-    .budget-left-controls {
+    .budget-controls-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
     }
 
@@ -321,9 +314,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       border: 1px solid var(--item-border);
       background: var(--accent-soft);
       color: var(--accent);
@@ -333,8 +326,8 @@
 
     .month-select {
       width: auto;
-      max-width: 175px;
-      padding: 7px 11px;
+      max-width: 170px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text);
@@ -541,7 +534,6 @@
       font-weight: 700;
     }
 
-    /* المبلغ والفئة بنظام مربعات متناسقة */
     .row-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -639,7 +631,6 @@
       margin-top: 6px;
     }
 
-    /* صندوق تصوير / اختيار وصل الشراء من المعرض */
     .receipt-box {
       background: var(--item-bg);
       border: 1px dashed var(--item-border);
@@ -742,7 +733,6 @@
       display: block;
     }
 
-    /* رأس سجل المشتريات + زر إضافة سريع + تثبيت شريط التصفية */
     .list-header {
       display: flex;
       justify-content: space-between;
@@ -953,8 +943,7 @@
     }
 
     .purchase-item.is-latest {
-      background: var(--latest-bg);
-      border: 1.5px solid var(--latest-border);
+      border-right: 3px solid var(--accent);
     }
 
     .purchase-item:hover {
@@ -973,13 +962,6 @@
       gap: 5px;
     }
 
-    .purchase-place-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
     .purchase-place {
       font-weight: 800;
       font-size: 16px;
@@ -987,17 +969,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .latest-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
     }
 
     .purchase-cat-pay {
@@ -1158,7 +1129,6 @@
       font-family: inherit;
     }
 
-    /* الإعدادات المنظمة بقوائم قابلة للفتح */
     .accordion-card {
       background: var(--card);
       border-radius: 16px;
@@ -1427,7 +1397,6 @@
       color: var(--text);
     }
 
-    /* شريط التنقل السفلي المصغّر والمنسق */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1438,15 +1407,15 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 5px 16px calc(5px + env(safe-area-inset-bottom));
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
-      max-width: 440px;
+      max-width: 520px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 8px;
     }
 
     .nav-tab-btn {
@@ -1454,13 +1423,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 5px 4px;
-      border-radius: 11px;
+      gap: 3px;
+      padding: 7px 6px;
+      border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -1468,8 +1437,8 @@
     }
 
     .nav-tab-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       stroke-width: 1.9;
     }
 
@@ -1480,7 +1449,6 @@
       font-weight: 800;
     }
 
-    /* نوافذ منبثقة */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1603,7 +1571,6 @@
       color: var(--text);
     }
 
-    /* عارض صورة الوصل بالحجم الكامل */
     .lightbox-backdrop {
       position: fixed;
       inset: 0;
@@ -1657,7 +1624,6 @@
       <span class="count-pill" id="itemsCountBadge">0 عملية</span>
     </div>
 
-    <!-- الصفحة الأولى: الرئيسية -->
     <section class="page-view active" id="viewHome" aria-label="الرئيسية">
       <div class="total-card">
         <div class="total-label">إجمالي المشتريات</div>
@@ -1668,11 +1634,10 @@
         <div class="payment-summary" id="paymentSummary"></div>
       </div>
 
-      <!-- الميزانية الشهرية محفوظة لكل شهر على حدة -->
       <div class="card" id="budgetCard">
         <div class="budget-top">
           <h2 class="budget-title">الميزانية الشهرية</h2>
-          <div class="budget-left-controls">
+          <div class="budget-controls-group">
             <select class="month-select" id="budgetMonthSelect" aria-label="اختر الشهر لمراجعة ميزانيته"></select>
             <button
               type="button"
@@ -1681,7 +1646,7 @@
               title="تعديل ميزانية الشهر المحدد"
               aria-label="تعديل ميزانية الشهر المحدد"
             >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 20h9"></path>
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
               </svg>
@@ -1713,19 +1678,16 @@
         <div id="budgetTrackerContent"></div>
       </div>
 
-      <!-- زر فتح واجهة عملية شراء جديدة -->
       <button type="button" class="btn-open-new" id="openNewPurchaseBtn">
         <span>+</span>
         <span>عملية شراء جديدة</span>
       </button>
 
-      <!-- بانر إشعار العمليات (يظهر لمدة 3 ثوانٍ تحت زر الإضافة) -->
       <div class="toast-banner" id="actionToastBanner" role="status" aria-live="polite">
         <span id="actionToastText"></span>
         <button type="button" class="toast-action-btn" id="scrollToListBtn" style="display: none;">عرض في السجل</button>
       </div>
 
-      <!-- مشتريات آخر 7 أيام في بوكس سكرول -->
       <div class="card">
         <div class="section-heading-row">
           <h2 class="section-heading">مشتريات آخر 7 أيام</h2>
@@ -1735,7 +1697,6 @@
       </div>
     </section>
 
-    <!-- الصفحة الثانية: السجل الكامل -->
     <section class="page-view" id="viewHistory" aria-label="سجل المشتريات">
       <div class="card" id="purchasesCard">
         <div class="list-header">
@@ -1782,9 +1743,7 @@
       </div>
     </section>
 
-    <!-- الصفحة الثالثة: الإعدادات الرسمية -->
     <section class="page-view" id="viewSettings" aria-label="الإعدادات">
-      <!-- قسم 1: الهوية والعملة والمظهر -->
       <div class="accordion-card" id="accIdentity">
         <button type="button" class="accordion-trigger" data-acc-target="accIdentity" aria-expanded="false">
           <span class="accordion-trigger-left">
@@ -1847,7 +1806,6 @@
         </div>
       </div>
 
-      <!-- قسم 2: تخصيص مسميات طرق الدفع -->
       <div class="accordion-card" id="accPayments">
         <button type="button" class="accordion-trigger" data-acc-target="accPayments" aria-expanded="false">
           <span class="accordion-trigger-left">
@@ -1878,7 +1836,6 @@
         </div>
       </div>
 
-      <!-- قسم 3: النسخ الاحتياطي وتصدير البيانات -->
       <div class="accordion-card" id="accBackup">
         <button type="button" class="accordion-trigger" data-acc-target="accBackup" aria-expanded="false">
           <span class="accordion-trigger-left">
@@ -1918,7 +1875,6 @@
         </div>
       </div>
 
-      <!-- قسم 4: من نحن -->
       <div class="accordion-card" id="accAbout">
         <button type="button" class="accordion-trigger" data-acc-target="accAbout" aria-expanded="false">
           <span class="accordion-trigger-left">
@@ -1951,7 +1907,6 @@
         </div>
       </div>
 
-      <!-- بطاقة المطور في نهاية الإعدادات -->
       <div class="developer-credit">
         <span class="developer-credit-label">تم تطوير هذا التطبيق بواسطة</span>
         <span class="developer-credit-name">م.زهير الهبيل</span>
@@ -1959,7 +1914,6 @@
     </section>
   </div>
 
-  <!-- شريط التنقل السفلي المصغّر والمنسق -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-tab-btn active" data-tab-target="home">
@@ -1990,7 +1944,6 @@
     </div>
   </nav>
 
-  <!-- نافذة تأكيد واضحة للحذف الجماعي أو استيراد البيانات -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -2002,7 +1955,6 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة عملية شراء جديدة -->
   <div class="modal-backdrop" id="newPurchaseModal" role="dialog" aria-modal="true" aria-labelledby="newModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -2091,7 +2043,6 @@
     </div>
   </div>
 
-  <!-- نافذة عرض وتعديل تفاصيل عملية الشراء -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -2179,7 +2130,6 @@
     </div>
   </div>
 
-  <!-- نافذة عرض صورة الوصل بالحجم الكامل -->
   <div class="lightbox-backdrop" id="lightboxModal">
     <div class="lightbox-box">
       <img id="lightboxImg" alt="صورة الوصل" />
@@ -3309,10 +3259,7 @@
       return `
         <div class="purchase-item ${isLatest ? "is-latest" : ""}" onclick="openDetailModal('${escapeAttr(item.id)}')">
           <div class="purchase-main">
-            <div class="purchase-place-row">
-              <div class="purchase-place">${escapeHTML(item.place || "مكان غير محدد")}</div>
-              ${isLatest ? '<span class="latest-badge">الأحدث</span>' : ""}
-            </div>
+            <div class="purchase-place">${escapeHTML(item.place || "مكان غير محدد")}</div>
             <div class="purchase-cat-pay">
               <span class="cat-pill">${escapeHTML(item.category || "تسوق")}</span>
               <span class="pay-inline-tag">${escapeHTML(payName)}</span>
