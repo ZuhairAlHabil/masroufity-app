@@ -28,6 +28,8 @@
       --input-bg: #fafafa;
       --item-bg: rgba(248, 249, 252, 0.85);
       --item-border: rgba(28, 28, 30, 0.09);
+      --latest-bg: #eef6ff;
+      --latest-border: #007aff;
       --sticky-bg: rgba(255, 255, 255, 0.97);
       --note-bg: rgba(255, 255, 255, 0.88);
       --note-border: rgba(28, 28, 30, 0.08);
@@ -58,6 +60,8 @@
       --input-bg: #0f131b;
       --item-bg: #1e2432;
       --item-border: rgba(148, 163, 184, 0.24);
+      --latest-bg: rgba(56, 189, 248, 0.14);
+      --latest-border: #38bdf8;
       --sticky-bg: rgba(22, 26, 36, 0.97);
       --note-bg: #121620;
       --note-border: rgba(148, 163, 184, 0.2);
@@ -294,7 +298,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -306,10 +310,10 @@
       flex-shrink: 0;
     }
 
-    .budget-controls-group {
+    .budget-left-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -317,9 +321,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       border: 1px solid var(--item-border);
       background: var(--accent-soft);
       color: var(--accent);
@@ -329,8 +333,8 @@
 
     .month-select {
       width: auto;
-      max-width: 170px;
-      padding: 6px 10px;
+      max-width: 175px;
+      padding: 7px 11px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text);
@@ -949,7 +953,8 @@
     }
 
     .purchase-item.is-latest {
-      border-right: 3px solid var(--accent);
+      background: var(--latest-bg);
+      border: 1.5px solid var(--latest-border);
     }
 
     .purchase-item:hover {
@@ -968,6 +973,13 @@
       gap: 5px;
     }
 
+    .purchase-place-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
     .purchase-place {
       font-weight: 800;
       font-size: 16px;
@@ -975,6 +987,17 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .latest-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .purchase-cat-pay {
@@ -1649,7 +1672,7 @@
       <div class="card" id="budgetCard">
         <div class="budget-top">
           <h2 class="budget-title">الميزانية الشهرية</h2>
-          <div class="budget-controls-group">
+          <div class="budget-left-controls">
             <select class="month-select" id="budgetMonthSelect" aria-label="اختر الشهر لمراجعة ميزانيته"></select>
             <button
               type="button"
@@ -1658,7 +1681,7 @@
               title="تعديل ميزانية الشهر المحدد"
               aria-label="تعديل ميزانية الشهر المحدد"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 20h9"></path>
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
               </svg>
@@ -3286,7 +3309,10 @@
       return `
         <div class="purchase-item ${isLatest ? "is-latest" : ""}" onclick="openDetailModal('${escapeAttr(item.id)}')">
           <div class="purchase-main">
-            <div class="purchase-place">${escapeHTML(item.place || "مكان غير محدد")}</div>
+            <div class="purchase-place-row">
+              <div class="purchase-place">${escapeHTML(item.place || "مكان غير محدد")}</div>
+              ${isLatest ? '<span class="latest-badge">الأحدث</span>' : ""}
+            </div>
             <div class="purchase-cat-pay">
               <span class="cat-pill">${escapeHTML(item.category || "تسوق")}</span>
               <span class="pay-inline-tag">${escapeHTML(payName)}</span>
